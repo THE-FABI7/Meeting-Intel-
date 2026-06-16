@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,9 +15,9 @@
 
     <style>
         :root {
-            --bg-app: #FFFFFF;
-            --bg-subtle: #F9FAFB;
-            --border-color: #E5E7EB;
+            --bg-app: #000000;
+            --bg-subtle: #000000;
+            --border-color: #000000;
             --text-primary: #111827;
             --text-secondary: #6B7280;
             --accent-color: #0F766E;
@@ -25,12 +26,16 @@
             --danger: #EF4444;
             --warning: #F59E0B;
             --success: #10B981;
-            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
-            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
             --radius-lg: 12px;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -43,165 +48,345 @@
 
         /* ── HEADER ─────────────────────────────────────── */
         header {
-            background: rgba(255,255,255,0.92);
+            background: #000000;
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
-            position: sticky; top: 0; z-index: 100;
+            position: sticky;
+            top: 0;
+            z-index: 100;
             height: 64px;
-            display: flex; align-items: center;
+            display: flex;
+            align-items: center;
             padding: 0 2rem;
         }
 
         .nav-container {
-            max-width: 1400px; width: 100%; margin: 0 auto;
-            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .brand {
-            display: flex; align-items: center; gap: 0.75rem;
-            font-weight: 600; font-size: 1.1rem;
-            color: var(--text-primary); text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
         }
 
         .brand-icon {
-            width: 32px; height: 32px;
-            background: var(--text-primary); color: white;
+            width: 32px;
+            height: 32px;
+            background: var(--text-primary);
+            color: #eeeeee;
             border-radius: 8px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.78rem; font-weight: 700; letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         .nav-links {
-            display: flex; gap: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
             background: var(--bg-subtle);
-            padding: 4px; border-radius: 8px;
+            padding: 4px;
+            border-radius: 8px;
         }
 
         .nav-link {
-            padding: 0.5rem 1.2rem; border-radius: 6px;
-            font-size: 0.9rem; font-weight: 500;
-            color: var(--text-secondary); cursor: pointer;
-            transition: all 0.2s; border: none; background: transparent;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
             font-family: inherit;
         }
 
-        .nav-link:hover { color: var(--text-primary); }
+        .nav-link:hover {
+            color: #cbe850;
+        }
+
         .nav-link.active {
-            background: white; color: var(--text-primary);
+            background: #cbe850;
+            color: var(--text-primary);
             box-shadow: var(--shadow-sm);
         }
 
-        .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
 
         .status-dot {
-            display: flex; align-items: center; gap: 0.4rem;
-            font-size: 0.8rem; color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
         }
 
         .status-dot span {
-            width: 7px; height: 7px; border-radius: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
             background: #D1D5DB;
         }
 
-        .status-dot.online span { background: var(--success); }
-        .status-dot.offline span { background: var(--danger); }
+        .status-dot.online span {
+            background: var(--success);
+        }
+
+        .status-dot.offline span {
+            background: var(--danger);
+        }
 
         .btn-settings {
-            background: var(--text-primary); color: white;
-            border: none; padding: 0.5rem 1rem;
-            border-radius: 6px; font-weight: 500; cursor: pointer;
-            display: flex; align-items: center; gap: 0.5rem;
-            transition: opacity 0.2s; font-family: inherit; font-size: 0.88rem;
+            background: var(--text-primary);
+            color: #cbe850;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: opacity 0.2s;
+            font-family: inherit;
+            font-size: 0.88rem;
         }
-        .btn-settings:hover { opacity: 0.88; }
+
+        .btn-settings:hover {
+            opacity: 0.88;
+        }
 
         /* ── MAIN ───────────────────────────────────────── */
         main {
-            flex: 1; width: 100%; max-width: 1400px;
-            margin: 0 auto; padding: 2.5rem 1.5rem;
+            flex: 1;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
         }
 
-        .page { display: none; }
-        .page.active { display: block; }
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
 
         .page-header {
-            text-align: center; margin-bottom: 2.5rem;
-            max-width: 680px; margin-left: auto; margin-right: auto;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            max-width: 680px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .page-header h1 {
-            font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #925ecc;
             letter-spacing: -0.025em;
         }
 
-        .page-header p { color: var(--text-secondary); font-size: 1rem; }
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
 
         /* ── DRAWER ─────────────────────────────────────── */
         .overlay {
-            position: fixed; inset: 0;
-            background: rgba(0,0,0,0.2); z-index: 150;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 150;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
         }
-        .overlay.active { opacity: 1; pointer-events: auto; }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
 
         .settings-drawer {
-            position: fixed; top: 0; right: -420px;
-            width: 420px; height: 100vh;
-            background: white;
-            box-shadow: -10px 0 40px rgba(0,0,0,0.1);
-            z-index: 200; transition: right 0.3s ease;
-            display: flex; flex-direction: column;
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 420px;
+            height: 100vh;
+            background: #1a1a1c;
+            color: white;
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+            z-index: 200;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
-        .settings-drawer.open { right: 0; }
+
+        .settings-drawer.open {
+            right: 0;
+        }
 
         .drawer-header {
             padding: 1.5rem;
             border-bottom: 1px solid var(--border-color);
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .drawer-header h3 { font-size: 1.05rem; font-weight: 600; }
+
+        .drawer-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
 
         .close-btn {
-            background: none; border: none; font-size: 1.4rem;
-            cursor: pointer; color: var(--text-secondary); line-height: 1;
-            padding: 2px 6px; border-radius: 4px;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            line-height: 1;
+            padding: 2px 6px;
+            border-radius: 4px;
         }
-        .close-btn:hover { background: var(--bg-subtle); }
 
-        .drawer-content { padding: 1.5rem; flex: 1; overflow-y: auto; }
+        .close-btn:hover {
+            background: var(--bg-subtle);
+        }
 
-        .control-group { margin-bottom: 1.25rem; }
+        .drawer-content {
+            padding: 1.5rem;
+            flex: 1;
+            overflow-y: auto;
+            background: #232325;
+        }
+
+        .control-group {
+            margin-bottom: 1.25rem;
+        }
+
         .control-group label {
-            display: block; font-size: 0.82rem; font-weight: 500;
-            color: var(--text-secondary); margin-bottom: 0.4rem;
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 0.4rem;
         }
 
         select {
-            width: 100%; padding: 0.6rem 2.2rem 0.6rem 0.85rem;
-            border: 1px solid var(--border-color); border-radius: 6px;
-            font-size: 0.92rem; background: white; appearance: none;
-            font-family: inherit; cursor: pointer; color: var(--text-primary);
+            width: 100%;
+            padding: 0.6rem 2.2rem 0.6rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            background: white;
+            appearance: none;
+            font-family: inherit;
+            cursor: pointer;
+            color: var(--text-primary);
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
             background-position: right 0.5rem center;
-            background-repeat: no-repeat; background-size: 1.5em 1.5em;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
             transition: border-color 0.15s;
         }
-        select:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(15,118,110,0.1); }
 
-        .range-wrap { display: flex; align-items: center; gap: 1rem; margin-top: 0.4rem; }
-        .range-wrap input[type=range] { flex: 1; accent-color: var(--accent-color); cursor: pointer; }
-        .range-val { font-size: 0.88rem; font-weight: 600; min-width: 28px; text-align: right; }
+        select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+
+        .range-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 0.4rem;
+        }
+
+        .range-wrap input[type=range] {
+            flex: 1;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .range-val {
+            font-size: 0.88rem;
+            font-weight: 600;
+            min-width: 28px;
+            text-align: right;
+        }
 
         .drawer-section-title {
-            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
-            letter-spacing: 0.06em; color: var(--text-secondary);
-            margin: 1.5rem 0 0.75rem; padding-top: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin: 1.5rem 0 0.75rem;
+            padding-top: 1.25rem;
             border-top: 1px solid var(--border-color);
+        }
+
+        /* ── FILE TYPE TOGGLE ───────────────────────────── */
+        .file-type-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ftype-btn {
+            flex: 1;
+            padding: 0.6rem 0.75rem;
+            border-radius: 8px;
+            border: 1.5px solid #2a2a2a;
+            background: #1a1a1a;
+            color: #888;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .ftype-btn:hover {
+            border-color: #555;
+            color: #ccc;
+        }
+
+        .ftype-btn.active {
+            border-color: #cbe850;
+            background: #1e2211;
+            color: #cbe850;
         }
 
         /* ── UPLOAD ZONE ────────────────────────────────── */
         .upload-section {
-            background: white;
+            background: #14180e;
             border: 2px dashed var(--border-color);
             border-radius: var(--radius-lg);
             padding: 2.5rem 2rem;
@@ -212,1174 +397,1919 @@
             margin-bottom: 1.5rem;
         }
 
-        .upload-section:hover { border-color: var(--accent-color); background: #FAFEFE; }
-        .upload-section.drag-over { border-style: solid; border-color: var(--accent-color); background: var(--accent-light); }
+        .upload-section:hover {
+            border-color: var(--accent-color);
+            background: #121212;
+        }
+
+        .upload-section.drag-over {
+            border-style: solid;
+            border-color: #cbe850;
+            background: #1e2211;
+        }
 
         .upload-section input[type=file] {
-            position: absolute; inset: 0; opacity: 0;
-            cursor: pointer; width: 100%; height: 100%;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
         }
 
-        .upload-icon { font-size: 2.2rem; margin-bottom: 0.75rem; }
-        .upload-section h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem; }
-        .upload-section p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.25rem; }
+        .upload-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .upload-section h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: white;
+        }
+
+        .upload-section p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.25rem;
+        }
+
+        /* Audio upload zone variant */
+        .upload-section.audio-mode {
+            background: #130e18;
+            border-color: #3d2060;
+        }
+
+        .upload-section.audio-mode:hover {
+            border-color: #925ecc;
+            background: #1a1020;
+        }
+
+        .upload-section.audio-mode.drag-over {
+            border-color: #925ecc;
+            background: #200d2e;
+        }
+
+        /* ── TRANSCRIPTION BADGE ────────────────────────── */
+        .transcription-notice {
+            display: none;
+            align-items: center;
+            gap: 0.6rem;
+            background: #1a1020;
+            border: 1px solid #3d2060;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.84rem;
+            color: #c084fc;
+            margin-bottom: 1.25rem;
+        }
+
+        .transcription-notice.visible {
+            display: flex;
+        }
+
+        .transcription-notice svg {
+            flex-shrink: 0;
+        }
+
+        /* Audio progress step */
+        .step-item.audio-step {
+            color: #c084fc !important;
+        }
+
+        .step-item.audio-step .step-num {
+            border-color: #925ecc !important;
+            color: #925ecc !important;
+            background: #1a1020 !important;
+        }
 
         .btn-outline {
-            background: white; border: 1px solid var(--border-color);
-            padding: 0.55rem 1.2rem; border-radius: 6px;
-            font-weight: 500; cursor: pointer; transition: all 0.2s;
-            font-family: inherit; font-size: 0.88rem; color: var(--text-primary);
-            position: relative; z-index: 1;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.55rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--text-primary);
+            position: relative;
+            z-index: 1;
         }
-        .btn-outline:hover { border-color: var(--text-primary); background: var(--bg-subtle); }
+
+        .btn-outline:hover {
+            border-color: var(--text-primary);
+            background: var(--bg-subtle);
+            color: white;
+        }
 
         .file-badge {
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            background: var(--bg-subtle); border: 1px solid var(--border-color);
-            padding: 0.55rem 1rem; border-radius: 8px;
-            font-size: 0.88rem; font-weight: 500; margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            padding: 0.55rem 1rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            color: white;
         }
 
         .file-badge button {
-            background: none; border: none; cursor: pointer;
-            color: var(--text-secondary); font-size: 1rem; line-height: 1;
-            padding: 1px 3px; border-radius: 3px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1;
+            padding: 1px 3px;
+            border-radius: 3px;
         }
-        .file-badge button:hover { color: var(--danger); background: #FEF2F2; }
+
+        .file-badge button:hover {
+            color: var(--danger);
+            background: #FEF2F2;
+        }
 
         /* ── BUTTONS ────────────────────────────────────── */
         .btn-primary {
-            background: var(--text-primary); color: white;
-            border: none; padding: 0.8rem 2.5rem;
-            border-radius: 8px; font-size: 0.95rem;
-            font-weight: 600; cursor: pointer;
-            transition: all 0.2s; font-family: inherit;
-            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: #cbe850;
+            color: black;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
         }
-        .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); box-shadow: var(--shadow-md); }
-        .btn-primary:disabled { background: #D1D5DB; cursor: not-allowed; transform: none; box-shadow: none; opacity: 1; }
+
+        .btn-primary:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:disabled {
+            background: #cbe850;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.5;
+        }
 
         .btn-secondary {
-            background: white; color: var(--text-primary);
+            background: white;
+            color: var(--text-primary);
             border: 1px solid var(--border-color);
-            padding: 0.5rem 1rem; border-radius: 6px;
-            font-size: 0.84rem; font-weight: 500; cursor: pointer;
-            transition: all 0.15s; font-family: inherit;
-            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
         }
-        .btn-secondary:hover { border-color: var(--text-secondary); background: var(--bg-subtle); }
 
-        .cta-row { text-align: center; margin: 1.75rem 0; }
+        .btn-secondary:hover {
+            border-color: var(--text-secondary);
+            background: var(--bg-subtle);
+        }
+
+        .cta-row {
+            text-align: center;
+            margin: 1.75rem 0;
+        }
 
         /* ── PROGRESS ───────────────────────────────────── */
         .progress-section {
-            display: none; background: white;
-            border: 1px solid var(--border-color); border-radius: var(--radius-lg);
-            padding: 1.75rem; margin-bottom: 1.5rem;
+            display: none;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
         }
-        .progress-section.visible { display: block; }
+
+        .progress-section.visible {
+            display: block;
+        }
 
         .progress-bar-wrap {
-            height: 6px; background: var(--bg-subtle);
-            border-radius: 3px; overflow: hidden; margin-bottom: 1.25rem;
-        }
-        .progress-bar-fill {
-            height: 100%; width: 0%;
-            background: linear-gradient(90deg, var(--accent-color), #14B8A6);
-            border-radius: 3px; transition: width 0.4s ease;
+            height: 6px;
+            background: var(--bg-subtle);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 1.25rem;
         }
 
-        .step-list { display: flex; flex-direction: column; gap: 0.6rem; }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-color), #14B8A6);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-bar-fill.audio {
+            background: linear-gradient(90deg, #7c3aed, #c084fc);
+        }
+
+        .step-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
 
         .step-item {
-            display: flex; align-items: center; gap: 0.75rem;
-            font-size: 0.88rem; color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
             transition: color 0.25s;
         }
-        .step-item.active { color: var(--text-primary); font-weight: 500; }
-        .step-item.done { color: var(--success); }
+
+        .step-item.active {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .step-item.done {
+            color: var(--success);
+        }
 
         .step-num {
-            width: 24px; height: 24px; border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
             border: 1.5px solid var(--border-color);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.72rem; font-weight: 600; flex-shrink: 0;
-            color: var(--text-secondary); transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            flex-shrink: 0;
+            color: var(--text-secondary);
+            transition: all 0.25s;
         }
-        .step-item.active .step-num { border-color: var(--accent-color); color: var(--accent-color); background: var(--accent-light); }
-        .step-item.done .step-num { border-color: var(--success); color: white; background: var(--success); }
+
+        .step-item.active .step-num {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: var(--accent-light);
+        }
+
+        .step-item.done .step-num {
+            border-color: var(--success);
+            color: white;
+            background: var(--success);
+        }
 
         /* ── ERROR ──────────────────────────────────────── */
         .error-banner {
-            display: none; background: #FEF2F2;
-            border: 1px solid #FECACA; border-radius: 8px;
-            padding: 1rem 1.25rem; color: #DC2626;
-            font-size: 0.88rem; margin-bottom: 1.5rem;
+            display: none;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            color: #DC2626;
+            font-size: 0.88rem;
+            margin-bottom: 1.5rem;
         }
-        .error-banner.visible { display: block; }
-        .error-banner strong { display: block; margin-bottom: 0.25rem; }
+
+        .error-banner.visible {
+            display: block;
+        }
+
+        .error-banner strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
 
         /* ── RESULTS LAYOUT ─────────────────────────────── */
-        .results-container { animation: fadeIn 0.45s ease; margin-top: 0.5rem; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .results-container {
+            animation: fadeIn 0.45s ease;
+            margin-top: 0.5rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
         .results-grid {
             display: grid;
             grid-template-columns: 1fr 290px;
-            gap: 1.5rem; align-items: start;
+            gap: 1.5rem;
+            align-items: start;
         }
 
         .main-result-card {
-            background: white; border-radius: var(--radius-lg);
+            background: white;
+            border-radius: var(--radius-lg);
             border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-sm); overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
         }
 
         .tabs-bar {
-            display: flex; border-bottom: 1px solid var(--border-color);
-            background: white; padding: 0 1rem;
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            background: white;
+            padding: 0 1rem;
             overflow-x: auto;
         }
 
         .tab-btn {
-            padding: 0.95rem 1.25rem; border: none; background: none;
-            font-weight: 500; font-size: 0.88rem; color: var(--text-secondary);
-            cursor: pointer; border-bottom: 2px solid transparent;
-            margin-bottom: -1px; white-space: nowrap; font-family: inherit;
+            padding: 0.95rem 1.25rem;
+            border: none;
+            background: none;
+            font-weight: 500;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            white-space: nowrap;
+            font-family: inherit;
             transition: color 0.15s;
         }
-        .tab-btn:hover { color: var(--text-primary); }
-        .tab-btn.active { color: var(--text-primary); border-bottom-color: var(--accent-color); }
 
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
 
         .result-panel-header {
-            padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color);
-            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             background: var(--bg-subtle);
         }
-        .result-panel-header h3 { font-size: 0.92rem; font-weight: 600; }
+
+        .result-panel-header h3 {
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
 
         .badge {
-            padding: 0.2rem 0.6rem; border-radius: 20px;
-            font-size: 0.72rem; font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
         }
-        .badge-teal { background: var(--accent-light); color: var(--accent-color); }
+
+        .badge-teal {
+            background: var(--accent-light);
+            color: var(--accent-color);
+        }
+
+        .badge-audio {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
 
         /* ── MARKDOWN ───────────────────────────────────── */
         .markdown-body {
-            padding: 1.5rem; line-height: 1.75;
-            font-size: 0.92rem; color: var(--text-primary);
+            padding: 1.5rem;
+            line-height: 1.75;
+            font-size: 0.92rem;
+            color: var(--text-primary);
         }
-        .markdown-body h1, .markdown-body h2 {
-            font-size: 1.05rem; font-weight: 700; margin: 1.25rem 0 0.5rem;
-            padding-bottom: 0.4rem; border-bottom: 1px solid var(--border-color);
+
+        .markdown-body h1,
+        .markdown-body h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 1.25rem 0 0.5rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-color);
         }
-        .markdown-body h3 { font-size: 0.97rem; font-weight: 600; margin: 1rem 0 0.4rem; color: var(--accent-color); }
-        .markdown-body p { margin-bottom: 0.75rem; }
-        .markdown-body ul, .markdown-body ol { padding-left: 1.4rem; margin-bottom: 0.75rem; }
-        .markdown-body li { margin-bottom: 0.3rem; }
-        .markdown-body strong { font-weight: 600; }
-        .markdown-body code { font-size: 0.82rem; background: var(--bg-subtle); padding: 1px 5px; border-radius: 4px; }
-        .markdown-body blockquote { border-left: 3px solid var(--accent-color); padding-left: 1rem; color: var(--text-secondary); margin: 0.75rem 0; }
+
+        .markdown-body h3 {
+            font-size: 0.97rem;
+            font-weight: 600;
+            margin: 1rem 0 0.4rem;
+            color: var(--accent-color);
+        }
+
+        .markdown-body p {
+            margin-bottom: 0.75rem;
+        }
+
+        .markdown-body ul,
+        .markdown-body ol {
+            padding-left: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .markdown-body li {
+            margin-bottom: 0.3rem;
+        }
+
+        .markdown-body strong {
+            font-weight: 600;
+        }
+
+        .markdown-body code {
+            font-size: 0.82rem;
+            background: var(--bg-subtle);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .markdown-body blockquote {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1rem;
+            color: var(--text-secondary);
+            margin: 0.75rem 0;
+        }
 
         /* ── EXPORT ROW ─────────────────────────────────── */
         .export-row {
-            display: flex; align-items: center; gap: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
             padding: 1rem 1.25rem;
             border-top: 1px solid var(--border-color);
-            background: var(--bg-subtle); flex-wrap: wrap;
+            background: var(--bg-subtle);
+            flex-wrap: wrap;
         }
-        .export-label { font-size: 0.8rem; color: var(--text-secondary); margin-right: 0.25rem; }
+
+        .export-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-right: 0.25rem;
+        }
 
         .fmt-chip {
-            padding: 0.3rem 0.85rem; border-radius: 20px;
-            font-size: 0.78rem; font-weight: 500; cursor: pointer;
-            border: 1px solid var(--border-color); background: white;
-            color: var(--text-secondary); transition: all 0.15s; font-family: inherit;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: white;
+            color: var(--text-secondary);
+            transition: all 0.15s;
+            font-family: inherit;
         }
-        .fmt-chip:hover { border-color: var(--text-secondary); }
+
+        .fmt-chip:hover {
+            border-color: var(--text-secondary);
+        }
+
         .fmt-chip.active {
             border-color: var(--accent-color);
-            background: var(--accent-light); color: var(--accent-color);
+            background: var(--accent-light);
+            color: var(--accent-color);
         }
 
         .btn-download {
             margin-left: auto;
-            background: var(--text-primary); color: white;
-            border: none; padding: 0.45rem 1rem;
-            border-radius: 6px; font-size: 0.82rem;
-            font-weight: 500; cursor: pointer; font-family: inherit;
-            display: flex; align-items: center; gap: 0.4rem;
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            padding: 0.45rem 1rem;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
             transition: opacity 0.15s;
         }
-        .btn-download:hover { opacity: 0.88; }
-        .btn-download:disabled { background: #D1D5DB; cursor: not-allowed; }
+
+        .btn-download:hover {
+            opacity: 0.88;
+        }
+
+        .btn-download:disabled {
+            background: #D1D5DB;
+            cursor: not-allowed;
+        }
 
         /* ── ACTION ITEMS ───────────────────────────────── */
-        .action-list { padding: 1.25rem; }
+        .action-list {
+            padding: 1.25rem;
+        }
 
         .action-card {
             background: var(--bg-subtle);
             border: 1px solid var(--border-color);
             border-left: 4px solid var(--text-secondary);
-            padding: 0.9rem 1rem; border-radius: 8px;
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
             margin-bottom: 0.65rem;
         }
-        .action-card.high { border-left-color: var(--danger); }
-        .action-card.medium { border-left-color: var(--warning); }
-        .action-card.low { border-left-color: var(--success); }
 
-        .action-task { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .action-card.high {
+            border-left-color: var(--danger);
+        }
+
+        .action-card.medium {
+            border-left-color: var(--warning);
+        }
+
+        .action-card.low {
+            border-left-color: var(--success);
+        }
+
+        .action-task {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
         .action-meta {
-            display: flex; gap: 1rem; flex-wrap: wrap;
-            font-size: 0.8rem; color: var(--text-secondary);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
         }
 
         /* ── METRICS SIDEBAR ────────────────────────────── */
         .metrics-sidebar {
-            display: flex; flex-direction: column; gap: 0.85rem;
-            position: sticky; top: 84px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            position: sticky;
+            top: 84px;
         }
 
         .metric-card {
-            background: white; border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg); padding: 1.1rem 1.25rem;
+            background: #212319;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem 1.25rem;
             box-shadow: var(--shadow-sm);
         }
+
         .metric-card h4 {
-            font-size: 0.78rem; color: var(--text-secondary);
-            margin-bottom: 0.35rem; font-weight: 500;
+            color: white;
+            font-size: 0.78rem;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
         }
+
         .metric-value {
-            font-size: 1.65rem; font-weight: 700;
-            letter-spacing: -0.02em; color: var(--text-primary);
+            color: white;
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Audio metric card variant */
+        .metric-card.audio-card {
+            background: #180d24;
+            border-color: #3d2060;
+        }
+
+        .metric-card.audio-card h4 {
+            color: #c084fc;
+        }
+
+        .metric-card.audio-card .metric-value {
+            color: #e9d5ff;
         }
 
         .storage-card {
-            background: white; border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg); padding: 1.1rem 1.25rem;
-            box-shadow: var(--shadow-sm); font-size: 0.84rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.1rem 1.25rem;
+            box-shadow: var(--shadow-sm);
+            font-size: 0.84rem;
         }
-        .storage-card h4 { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500; }
-        .storage-card .sc-row { margin-bottom: 0.3rem; }
-        .storage-card .sc-label { color: var(--text-secondary); font-size: 0.76rem; }
-        .storage-card .sc-val { font-weight: 500; word-break: break-all; }
-        .storage-ok { color: var(--success); font-weight: 600; margin-bottom: 0.5rem; }
-        .storage-err { color: var(--danger); font-weight: 600; margin-bottom: 0.5rem; }
+
+        .storage-card h4 {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .storage-card .sc-row {
+            margin-bottom: 0.3rem;
+        }
+
+        .storage-card .sc-label {
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+        }
+
+        .storage-card .sc-val {
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .storage-ok {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .storage-err {
+            color: var(--danger);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
 
         /* ── JSON VIEW ──────────────────────────────────── */
-        .json-wrap { padding: 1.25rem; }
-        .json-wrap pre { background: #0d1117; border-radius: 8px; overflow-x: auto; padding: 1.25rem; }
-        .json-wrap code { font-size: 0.8rem; line-height: 1.6; }
+        .json-wrap {
+            padding: 1.25rem;
+        }
+
+        .json-wrap pre {
+            background: #0d1117;
+            border-radius: 8px;
+            overflow-x: auto;
+            padding: 1.25rem;
+        }
+
+        .json-wrap code {
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
 
         /* ── COMPARISON ─────────────────────────────────── */
         .model-selector-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-            gap: 0.75rem; margin-top: 1rem;
+            gap: 0.75rem;
+            margin-top: 1rem;
         }
 
         .model-card {
-            background: white; border: 1px solid var(--border-color);
-            border-radius: 8px; padding: 0.9rem 1rem;
-            cursor: pointer; transition: all 0.18s; position: relative;
+            background: #111111;
+            border: 1px solid var(--border-color);
+            color: white;
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: all 0.18s;
+            position: relative;
         }
-        .model-card:hover { border-color: var(--text-secondary); }
-        .model-card.selected { border-color: var(--accent-color); background: var(--accent-light); }
+
+        .model-card:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .model-card.selected {
+            border-color: var(--accent-color);
+            background: #2e321d;
+        }
+
         .model-card.selected::after {
-            content: "✓"; position: absolute; top: 8px; right: 10px;
-            color: var(--accent-color); font-weight: 700; font-size: 0.9rem;
+            content: "✓";
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 0.9rem;
         }
-        .model-card h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.15rem; }
-        .model-card p { font-size: 0.76rem; color: var(--text-secondary); }
+
+        .model-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .model-card p {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+        }
 
         .comparison-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 1.25rem; margin-top: 1.75rem;
+            gap: 1.25rem;
+            margin-top: 1.75rem;
         }
 
         .compare-result-card {
-            background: white; border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg); overflow: hidden;
-            display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
         }
 
         .compare-header {
             padding: 0.9rem 1.1rem;
             background: var(--bg-subtle);
             border-bottom: 1px solid var(--border-color);
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        .compare-header h3 { font-size: 0.9rem; font-weight: 600; }
-        .compare-metrics { display: flex; gap: 0.75rem; font-size: 0.78rem; color: var(--text-secondary); }
+
+        .compare-header h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .compare-metrics {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
 
         .compare-body {
-            padding: 1.1rem; flex: 1;
-            overflow-y: auto; max-height: 500px;
-            font-size: 0.87rem; line-height: 1.65;
+            padding: 1.1rem;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 500px;
+            font-size: 0.87rem;
+            line-height: 1.65;
         }
 
         .compare-placeholder {
-            display: flex; flex-direction: column; align-items: center;
-            justify-content: center; padding: 2.5rem; color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            color: var(--text-secondary);
             gap: 0.75rem;
         }
 
         .spinner {
-            width: 28px; height: 28px;
+            width: 28px;
+            height: 28px;
             border: 3px solid var(--border-color);
             border-top-color: var(--accent-color);
             border-radius: 50%;
             animation: spin 0.75s linear infinite;
         }
-        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
 
         /* ── HISTORY ────────────────────────────────────── */
         .history-stats {
-            display: grid; grid-template-columns: repeat(4, 1fr);
-            gap: 0.85rem; margin-bottom: 1.75rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.75rem;
         }
 
         .history-filters {
-            display: flex; gap: 0.75rem; align-items: center;
-            margin-bottom: 1.25rem; flex-wrap: wrap;
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
         }
-        .history-filters label { font-size: 0.82rem; color: var(--text-secondary); white-space: nowrap; }
-        .history-filters select { max-width: 240px; padding: 0.5rem 2.2rem 0.5rem 0.75rem; font-size: 0.85rem; }
+
+        .history-filters label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .history-filters select {
+            max-width: 240px;
+            padding: 0.5rem 2.2rem 0.5rem 0.75rem;
+            font-size: 0.85rem;
+        }
 
         .history-table {
-            background: white; border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg); overflow: hidden;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
             box-shadow: var(--shadow-sm);
         }
 
         .history-row {
             display: grid;
             grid-template-columns: 1fr 180px 110px 90px 80px 120px;
-            gap: 0.75rem; padding: 0.85rem 1.25rem;
-            font-size: 0.84rem; border-bottom: 1px solid var(--border-color);
-            align-items: center; transition: background 0.12s;
+            gap: 0.75rem;
+            padding: 0.85rem 1.25rem;
+            font-size: 0.84rem;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            transition: background 0.12s;
         }
-        .history-row:last-child { border-bottom: none; }
-        .history-row:not(.header):hover { background: var(--bg-subtle); }
+
+        .history-row:last-child {
+            border-bottom: none;
+        }
+
+        .history-row:not(.header):hover {
+            background: var(--bg-subtle);
+        }
 
         .history-row.header {
-            font-size: 0.74rem; font-weight: 600; text-transform: uppercase;
-            letter-spacing: 0.06em; color: var(--text-secondary);
-            background: var(--bg-subtle); cursor: default;
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            cursor: default;
         }
 
-        .h-filename { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .h-model { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; }
-        .h-num { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
-        .h-date { color: var(--text-secondary); font-size: 0.78rem; }
+        .h-filename {
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .h-model {
+            color: var(--text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.8rem;
+        }
+
+        .h-num {
+            font-variant-numeric: tabular-nums;
+            color: var(--text-secondary);
+        }
+
+        .h-date {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+        }
 
         .empty-state {
-            text-align: center; padding: 3.5rem 1.5rem;
-            color: var(--text-secondary); font-size: 0.9rem;
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
         }
-        .empty-state p { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+        .empty-state p {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
 
         /* ── RESPONSIVE ─────────────────────────────────── */
         @media (max-width: 900px) {
-            .results-grid { grid-template-columns: 1fr; }
-            .metrics-sidebar { position: static; flex-direction: row; overflow-x: auto; }
-            .metric-card { min-width: 130px; }
-            .settings-drawer { width: 100vw; right: -100vw; }
-            .history-stats { grid-template-columns: repeat(2, 1fr); }
-            .history-row { grid-template-columns: 1fr 80px; }
-            .history-row > *:nth-child(n+3) { display: none; }
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-sidebar {
+                position: static;
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .metric-card {
+                min-width: 130px;
+            }
+
+            .settings-drawer {
+                width: 100vw;
+                right: -100vw;
+            }
+
+            .history-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .history-row {
+                grid-template-columns: 1fr 80px;
+            }
+
+            .history-row>*:nth-child(n+3) {
+                display: none;
+            }
+
+            .file-type-toggle {
+                flex-direction: row;
+            }
+        }
+
+        .gradient-title {
+            font-size: 4rem;
+            font-weight: 800;
+
+            background: linear-gradient(90deg,
+                    #d8e86b 0%,
+                    #d4cfbf 45%,
+                    #8b5cf6 100%);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
         }
     </style>
 </head>
+
 <body>
 
-<!-- HEADER -->
-<header>
-    <div class="nav-container">
-        <a href="#" class="brand">
-            <div class="brand-icon">MIP</div>
-            Meeting Intel
-        </a>
-
-        <nav class="nav-links">
-            <button class="nav-link active" data-page="process">Procesar</button>
-            <button class="nav-link" data-page="compare">Comparar</button>
-            <button class="nav-link" data-page="history">Historial</button>
-        </nav>
-
-        <div class="nav-actions">
-            <div class="status-dot" id="status-dot">
-                <span></span>
-                <span id="status-text">Conectando...</span>
-            </div>
-            <button class="btn-settings" id="btn-open-drawer">
-                ⚙️ Configuración
-            </button>
-        </div>
-    </div>
-</header>
-
-<!-- OVERLAY -->
-<div class="overlay" id="overlay"></div>
-
-<!-- SETTINGS DRAWER -->
-<aside class="settings-drawer" id="settings-drawer">
-    <div class="drawer-header">
-        <h3>Parámetros</h3>
-        <button class="close-btn" id="btn-close-drawer">×</button>
-    </div>
-    <div class="drawer-content">
-        <div class="control-group">
-            <label>Modelo de IA</label>
-            <select id="select-model"></select>
-        </div>
-        <div class="control-group">
-            <label>Plantilla de Resumen</label>
-            <select id="select-template"></select>
-        </div>
-        <div class="control-group">
-            <label>Almacenamiento</label>
-            <select id="select-storage"></select>
-        </div>
-
-        <div class="drawer-section-title">Parámetros Avanzados</div>
-
-        <div class="control-group">
-            <label>Temperatura (Creatividad)</label>
-            <div class="range-wrap">
-                <input type="range" id="input-temperature" min="0" max="1.5" step="0.05" value="0.3">
-                <span class="range-val" id="temp-val">0.3</span>
+    <!-- HEADER -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <div class="brand-icon">MIP</div>
+                Meeting Intel
+            </a>
+            <nav class="nav-links">
+                <button class="nav-link active" data-page="process">Procesar</button>
+                <button class="nav-link" data-page="compare">Comparar</button>
+                <button class="nav-link" data-page="history">Historial</button>
+            </nav>
+            <div class="nav-actions">
+                <div class="status-dot" id="status-dot">
+                    <span></span>
+                    <span id="status-text">Conectando...</span>
+                </div>
+                <button class="btn-settings" id="btn-open-drawer">⚙️ Configuración</button>
             </div>
         </div>
-        <div class="control-group">
-            <label>Máx. Tokens</label>
-            <select id="select-tokens">
-                <option value="1024">1 024</option>
-                <option value="2048">2 048</option>
-                <option value="4096" selected>4 096</option>
-                <option value="8192">8 192</option>
-                <option value="16384">16 384</option>
-            </select>
+    </header>
+
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- SETTINGS DRAWER -->
+    <aside class="settings-drawer" id="settings-drawer">
+        <div class="drawer-header">
+            <h3>Parámetros</h3>
+            <button class="close-btn" id="btn-close-drawer">×</button>
         </div>
-        <div class="control-group">
-            <label>Instrucciones adicionales (opcional)</label>
-            <textarea id="input-custom-prompt"
-                placeholder='Ej: "Resalta todas las tareas de ciberseguridad"'
-                style="width:100%;padding:0.6rem 0.85rem;border:1px solid var(--border-color);border-radius:6px;font-family:inherit;font-size:0.88rem;resize:vertical;min-height:80px;color:var(--text-primary);">
+        <div class="drawer-content">
+            <div class="control-group">
+                <label>Modelo de IA</label>
+                <select id="select-model"></select>
+            </div>
+            <div class="control-group">
+                <label>Plantilla de Resumen</label>
+                <select id="select-template"></select>
+            </div>
+            <div class="control-group">
+                <label>Almacenamiento</label>
+                <select id="select-storage"></select>
+            </div>
+
+            <div class="drawer-section-title">Audio</div>
+            <div class="control-group">
+                <label>Idioma del audio</label>
+                <select id="select-audio-language">
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                    <option value="pt">Português</option>
+                    <option value="fr">Français</option>
+                    <option value="de">Deutsch</option>
+                    <option value="it">Italiano</option>
+                </select>
+            </div>
+
+            <div class="drawer-section-title">Parámetros Avanzados</div>
+            <div class="control-group">
+                <label>Temperatura (Creatividad)</label>
+                <div class="range-wrap">
+                    <input type="range" id="input-temperature" min="0" max="1.5" step="0.05" value="0.3">
+                    <span class="range-val" id="temp-val">0.3</span>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>Máx. Tokens</label>
+                <select id="select-tokens">
+                    <option value="1024">1 024</option>
+                    <option value="2048">2 048</option>
+                    <option value="4096" selected>4 096</option>
+                    <option value="8192">8 192</option>
+                    <option value="16384">16 384</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Instrucciones adicionales (opcional)</label>
+                <textarea id="input-custom-prompt" placeholder='Ej: "Resalta todas las tareas de ciberseguridad"'
+                    style="width:100%;padding:0.6rem 0.85rem;border:1px solid var(--border-color);border-radius:6px;font-family:inherit;font-size:0.88rem;resize:vertical;min-height:80px;color:var(--text-primary);">
             </textarea>
-        </div>
-    </div>
-</aside>
-
-<!-- MAIN -->
-<main>
-
-    <!-- ── PAGE: PROCESS ─────────────────────────────── -->
-    <section id="page-process" class="page active">
-        <div class="page-header">
-            <h1>Analiza tu Reunión</h1>
-            <p>Sube el acta o transcripción para generar tareas, resúmenes y puntos clave con IA.</p>
-        </div>
-
-        <div class="upload-section" id="drop-zone">
-            <input type="file" id="file-input" accept=".pdf,.docx">
-            <div class="upload-icon">📂</div>
-            <h3>Arrastra tu archivo aquí</h3>
-            <p>O haz clic para buscar — PDF o DOCX, máx. <span id="max-size-label">20</span> MB</p>
-            <button class="btn-outline" type="button">Seleccionar archivo</button>
-            <div id="file-preview-area"></div>
-        </div>
-
-        <div class="cta-row">
-            <button id="btn-process" class="btn-primary" disabled>Generar Resumen</button>
-        </div>
-
-        <!-- Progress -->
-        <div class="progress-section" id="progress-section">
-            <div class="progress-bar-wrap">
-                <div class="progress-bar-fill" id="progress-fill"></div>
-            </div>
-            <div class="step-list">
-                <div class="step-item" id="step-1"><div class="step-num" id="sn-1">1</div> Validando y extrayendo texto del documento</div>
-                <div class="step-item" id="step-2"><div class="step-num" id="sn-2">2</div> Enviando al modelo de IA para análisis</div>
-                <div class="step-item" id="step-3"><div class="step-num" id="sn-3">3</div> Exportando y guardando resultados</div>
             </div>
         </div>
+    </aside>
 
-        <!-- Error -->
-        <div class="error-banner" id="process-error">
-            <strong>Error al procesar</strong>
-            <span id="process-error-msg"></span>
-        </div>
+    <!-- MAIN -->
+    <main>
 
-        <!-- Results -->
-        <div id="results-container" class="results-container" style="display:none;">
-            <div class="results-grid">
-                <!-- Main card -->
-                <div class="main-result-card">
-                    <div class="tabs-bar">
-                        <button class="tab-btn active" data-tab="summary">📝 Resumen</button>
-                        <button class="tab-btn" data-tab="actions">✅ Tareas</button>
-                        <button class="tab-btn" data-tab="json">{ } JSON</button>
-                    </div>
+        <!-- ── PAGE: PROCESS ─────────────────────────────── -->
+        <section id="page-process" class="page active">
+            <div class="page-header">
+                <h1 class="gradient-title">Analiza tu Reunión</h1>
+                <p>Sube un documento o audio para generar tareas, resúmenes y puntos clave con IA.</p>
+            </div>
 
-                    <!-- Tab: Summary -->
-                    <div id="tab-summary" class="tab-content active">
-                        <div class="result-panel-header">
-                            <h3>Análisis Generado</h3>
-                            <span class="badge badge-teal" id="badge-template">Ejecutivo</span>
-                        </div>
-                        <div id="summary-markdown" class="markdown-body"></div>
-                        <div class="export-row">
-                            <span class="export-label">Exportar:</span>
-                            <button class="fmt-chip active" data-fmt="pdf">📕 PDF</button>
-                            <button class="fmt-chip" data-fmt="markdown">📄 Markdown</button>
-                            <button class="fmt-chip" data-fmt="docx">📘 Word</button>
-                            <button class="btn-download" id="btn-download">
-                                ↓ Descargar
-                            </button>
-                        </div>
-                    </div>
+            <!-- File type toggle -->
+            <div class="file-type-toggle">
+                <button class="ftype-btn active" id="ftype-doc" onclick="switchFileType('doc')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Documento
+                </button>
+                <button class="ftype-btn" id="ftype-audio" onclick="switchFileType('audio')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                    </svg>
+                    Audio
+                </button>
+            </div>
 
-                    <!-- Tab: Actions -->
-                    <div id="tab-actions" class="tab-content">
-                        <div class="result-panel-header"><h3>Tareas Detectadas</h3></div>
-                        <div id="actions-container" class="action-list"></div>
-                    </div>
+            <!-- Upload zone (shared, changes accept + style) -->
+            <div class="upload-section" id="drop-zone">
+                <input type="file" id="file-input" accept=".pdf,.docx">
+                <div class="upload-icon" id="upload-icon">📂</div>
+                <h3 id="upload-title">Arrastra tu archivo aquí</h3>
+                <p id="upload-hint">O haz clic para buscar — PDF o DOCX, máx. <span id="max-size-label">20</span> MB</p>
+                <button class="btn-outline" type="button">Seleccionar archivo</button>
+                <div id="file-preview-area"></div>
+            </div>
 
-                    <!-- Tab: JSON -->
-                    <div id="tab-json" class="tab-content">
-                        <div class="result-panel-header">
-                            <h3>Datos Crudos</h3>
-                            <button class="btn-secondary" id="btn-download-json">↓ Descargar JSON</button>
-                        </div>
-                        <div class="json-wrap">
-                            <pre><code id="json-code" class="language-json"></code></pre>
-                        </div>
-                    </div>
+            <!-- Audio transcription notice -->
+            <div class="transcription-notice" id="transcription-notice">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="23" />
+                    <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+                El audio será transcrito automáticamente con Whisper antes de generar el resumen. Esto puede tardar un
+                momento adicional.
+            </div>
+
+            <div class="cta-row">
+                <button id="btn-process" class="btn-primary" disabled>Generar Resumen</button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-section" id="progress-section">
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
                 </div>
-
-                <!-- Sidebar metrics -->
-                <div class="metrics-sidebar">
-                    <div class="metric-card">
-                        <h4>⏱️ Tiempo</h4>
-                        <div class="metric-value" id="met-time">—</div>
+                <div class="step-list">
+                    <div class="step-item" id="step-1">
+                        <div class="step-num" id="sn-1">1</div> <span id="step-1-label">Validando y extrayendo texto del
+                            documento</span>
                     </div>
-                    <div class="metric-card">
-                        <h4>🔢 Tokens</h4>
-                        <div class="metric-value" id="met-tokens">—</div>
+                    <div class="step-item" id="step-2">
+                        <div class="step-num" id="sn-2">2</div> <span id="step-2-label">Enviando al modelo de IA para
+                            análisis</span>
                     </div>
-                    <div class="metric-card">
-                        <h4>📋 Tareas</h4>
-                        <div class="metric-value" id="met-actions">—</div>
-                    </div>
-                    <div class="metric-card">
-                        <h4>📄 Palabras</h4>
-                        <div class="metric-value" id="met-words">—</div>
-                    </div>
-                    <div class="storage-card" id="storage-card" style="display:none;">
-                        <h4>💾 Almacenamiento</h4>
-                        <div id="storage-info"></div>
+                    <div class="step-item" id="step-3">
+                        <div class="step-num" id="sn-3">3</div> Exportando y guardando resultados
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ── PAGE: COMPARE ──────────────────────────────── -->
-    <section id="page-compare" class="page">
-        <div class="page-header">
-            <h1>Comparación de Modelos</h1>
-            <p>Procesa el mismo documento con distintos motores de IA y compara precisión, estilo y velocidad.</p>
-        </div>
-
-        <div class="upload-section" id="drop-zone-compare">
-            <input type="file" id="file-input-compare" accept=".pdf,.docx">
-            <div class="upload-icon">📄</div>
-            <h3>Archivo a comparar</h3>
-            <p>PDF o DOCX</p>
-            <button class="btn-outline" type="button">Seleccionar archivo</button>
-            <div id="file-preview-compare"></div>
-        </div>
-
-        <div style="margin-top:1.75rem;">
-            <div style="font-size:0.9rem;font-weight:600;margin-bottom:0.25rem;">Selecciona los modelos</div>
-            <div style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.75rem;">Elige al menos 2 modelos para comparar.</div>
-            <div class="model-selector-grid" id="model-selector-grid"></div>
-        </div>
-
-        <div class="cta-row" style="margin-top:1.75rem;">
-            <button id="btn-compare" class="btn-primary" disabled>Comparar Modelos</button>
-        </div>
-
-        <div class="error-banner" id="compare-error">
-            <strong>Error en comparación</strong>
-            <span id="compare-error-msg"></span>
-        </div>
-
-        <div id="comparison-results" class="comparison-grid" style="display:none;"></div>
-    </section>
-
-    <!-- ── PAGE: HISTORY ──────────────────────────────── -->
-    <section id="page-history" class="page">
-        <div class="page-header">
-            <h1>Historial de Sesiones</h1>
-            <p>Registro completo de todos los análisis realizados.</p>
-        </div>
-
-        <div class="history-stats" id="history-stats">
-            <div class="metric-card"><h4>Total ejecuciones</h4><div class="metric-value" id="h-total">—</div></div>
-            <div class="metric-card"><h4>Tokens totales</h4><div class="metric-value" id="h-tokens">—</div></div>
-            <div class="metric-card"><h4>Latencia prom.</h4><div class="metric-value" id="h-latency">—</div></div>
-            <div class="metric-card"><h4>Modelos usados</h4><div class="metric-value" id="h-models">—</div></div>
-        </div>
-
-        <div class="history-filters">
-            <label>Filtrar por modelo:</label>
-            <select id="hist-filter"></select>
-            <button class="btn-secondary" id="btn-refresh-history">↺ Actualizar</button>
-        </div>
-
-        <div class="history-table">
-            <div class="history-row header">
-                <div>Archivo</div>
-                <div>Modelo</div>
-                <div>Plantilla</div>
-                <div>Tokens</div>
-                <div>Tiempo</div>
-                <div>Fecha</div>
+            <!-- Error -->
+            <div class="error-banner" id="process-error">
+                <strong>Error al procesar</strong>
+                <span id="process-error-msg"></span>
             </div>
-            <div id="history-list"></div>
-        </div>
-    </section>
 
-</main>
+            <!-- Results -->
+            <div id="results-container" class="results-container" style="display:none;">
+                <div class="results-grid">
+                    <div class="main-result-card">
+                        <div class="tabs-bar">
+                            <button class="tab-btn active" data-tab="summary">📝 Resumen</button>
+                            <button class="tab-btn" data-tab="actions">✅ Tareas</button>
+                            <button class="tab-btn" data-tab="json">{ } JSON</button>
+                        </div>
 
-<script>
-// ── Config & State ─────────────────────────────────────────────
-const API_BASE = '';
-let appConfig = {};
-let processResult = null;
-let currentFile = null;
-let compareFile = null;
-let selectedModels = new Set();
-let selectedFmt = 'pdf';
+                        <div id="tab-summary" class="tab-content active">
+                            <div class="result-panel-header">
+                                <h3>Análisis Generado</h3>
+                                <div style="display:flex;gap:0.5rem;align-items:center;">
+                                    <span class="badge badge-audio" id="badge-audio" style="display:none;">🎙️
+                                        Audio</span>
+                                    <span class="badge badge-teal" id="badge-template">Ejecutivo</span>
+                                </div>
+                            </div>
+                            <div id="summary-markdown" class="markdown-body"></div>
+                            <div class="export-row">
+                                <span class="export-label">Exportar:</span>
+                                <button class="fmt-chip active" data-fmt="pdf">📕 PDF</button>
+                                <button class="fmt-chip" data-fmt="markdown">📄 Markdown</button>
+                                <button class="fmt-chip" data-fmt="docx">📘 Word</button>
+                                <button class="btn-download" id="btn-download">↓ Descargar</button>
+                            </div>
+                        </div>
 
-// ── Boot ───────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', async () => {
-    setupNav();
-    setupDrawer();
-    setupTabs();
-    setupFmtChips();
-    setupUpload('drop-zone', 'file-input', 'process');
-    setupUpload('drop-zone-compare', 'file-input-compare', 'compare');
-    setupDownloadButtons();
-    setupHistoryPage();
-    await loadConfig();
-});
+                        <div id="tab-actions" class="tab-content">
+                            <div class="result-panel-header">
+                                <h3>Tareas Detectadas</h3>
+                            </div>
+                            <div id="actions-container" class="action-list"></div>
+                        </div>
 
-// ── Config ─────────────────────────────────────────────────────
-async function loadConfig() {
-    try {
-        const res = await fetch(`${API_BASE}/api/config`);
-        if (!res.ok) throw new Error('offline');
-        appConfig = await res.json();
-        setStatus('online', 'API activa');
-        applyConfig();
-    } catch {
-        setStatus('offline', 'API offline');
-        applyFallbackConfig();
-    }
-}
+                        <div id="tab-json" class="tab-content">
+                            <div class="result-panel-header">
+                                <h3>Datos Crudos</h3>
+                                <button class="btn-secondary" id="btn-download-json">↓ Descargar JSON</button>
+                            </div>
+                            <div class="json-wrap">
+                                <pre><code id="json-code" class="language-json"></code></pre>
+                            </div>
+                        </div>
+                    </div>
 
-function applyConfig() {
-    document.getElementById('max-size-label').textContent = appConfig.max_file_size_mb || 20;
+                    <div class="metrics-sidebar">
+                        <div class="metric-card" id="mc-time">
+                            <h4>⏱️ Tiempo</h4>
+                            <div class="metric-value" id="met-time">—</div>
+                        </div>
+                        <div class="metric-card" id="mc-tokens">
+                            <h4>🔢 Tokens</h4>
+                            <div class="metric-value" id="met-tokens">—</div>
+                        </div>
+                        <div class="metric-card" id="mc-actions">
+                            <h4>📋 Tareas</h4>
+                            <div class="metric-value" id="met-actions">—</div>
+                        </div>
+                        <div class="metric-card" id="mc-words">
+                            <h4 id="mc-words-label">📄 Palabras</h4>
+                            <div class="metric-value" id="met-words">—</div>
+                        </div>
+                        <div class="storage-card" id="storage-card" style="display:none;">
+                            <h4>💾 Almacenamiento</h4>
+                            <div id="storage-info"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    fillSelect('select-model', (appConfig.models || []).map(m => ({ value: m, label: m })));
-    fillSelect('select-template', (appConfig.templates || []).map(t => ({ value: t.value, label: t.label })));
-    fillSelect('select-storage', (appConfig.storage || []).map(s => ({ value: s.value, label: s.label })));
+        <!-- ── PAGE: COMPARE ──────────────────────────────── -->
+        <section id="page-compare" class="page">
+            <div class="page-header">
+                <h1 class="gradient-title">Comparación de Modelos</h1>
+                <p>Procesa el mismo documento o audio con distintos motores de IA y compara resultados.</p>
+            </div>
 
-    buildModelCards(appConfig.models || []);
-}
+            <!-- File type toggle (compare) -->
+            <div class="file-type-toggle">
+                <button class="ftype-btn active" id="c-ftype-doc" onclick="switchFileType('doc', 'compare')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Documento
+                </button>
+                <button class="ftype-btn" id="c-ftype-audio" onclick="switchFileType('audio', 'compare')">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13" />
+                        <circle cx="6" cy="18" r="3" />
+                        <circle cx="18" cy="16" r="3" />
+                    </svg>
+                    Audio
+                </button>
+            </div>
 
-function applyFallbackConfig() {
-    // Minimal fallback for demo/offline use
-    const models = ['GPT-4o', 'Claude 3.5 Sonnet', 'Gemini 1.5 Pro', 'Llama 3.1 70B (Groq)'];
-    fillSelect('select-model', models.map(m => ({ value: m, label: m })));
-    fillSelect('select-template', [
-        { value: 'executive', label: 'Resumen Ejecutivo' },
-        { value: 'technical', label: 'Resumen Técnico' },
-        { value: 'management', label: 'Resumen de Gestión' },
-    ]);
-    fillSelect('select-storage', [
-        { value: 'local', label: '💾 Local' },
-        { value: 'google_drive', label: '☁️ Google Drive' },
-        { value: 'github', label: '🐙 GitHub' },
-    ]);
-    buildModelCards(models);
-}
+            <div class="upload-section" id="drop-zone-compare">
+                <input type="file" id="file-input-compare" accept=".pdf,.docx">
+                <div class="upload-icon">📄</div>
+                <h3 id="c-upload-title">Archivo a comparar</h3>
+                <p id="c-upload-hint">PDF o DOCX</p>
+                <button class="btn-outline" type="button">Seleccionar archivo</button>
+                <div id="file-preview-compare"></div>
+            </div>
 
-function fillSelect(id, opts) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = opts.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
-}
+            <div style="margin-top:1.75rem;">
+                <div style="font-size:0.9rem;font-weight:600;margin-bottom:0.25rem;color:white;">Selecciona los modelos
+                </div>
+                <div style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.75rem;">Elige al menos 2
+                    modelos para comparar.</div>
+                <div class="model-selector-grid" id="model-selector-grid"></div>
+            </div>
 
-function setStatus(state, text) {
-    const dot = document.getElementById('status-dot');
-    dot.className = 'status-dot ' + state;
-    document.getElementById('status-text').textContent = text;
-}
+            <div class="cta-row" style="margin-top:1.75rem;">
+                <button id="btn-compare" class="btn-primary" disabled>Comparar Modelos</button>
+            </div>
 
-// ── Navigation ─────────────────────────────────────────────────
-function setupNav() {
-    document.querySelectorAll('.nav-link').forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById('page-' + btn.dataset.page).classList.add('active');
-            if (btn.dataset.page === 'history') loadHistory();
+            <div class="error-banner" id="compare-error">
+                <strong>Error en comparación</strong>
+                <span id="compare-error-msg"></span>
+            </div>
+
+            <div id="comparison-results" class="comparison-grid" style="display:none;"></div>
+        </section>
+
+        <!-- ── PAGE: HISTORY ──────────────────────────────── -->
+        <section id="page-history" class="page">
+            <div class="page-header">
+                <h1 class="gradient-title">Historial de Sesiones</h1>
+                <p>Registro completo de todos los análisis realizados.</p>
+            </div>
+
+            <div class="history-stats" id="history-stats">
+                <div class="metric-card">
+                    <h4>Total ejecuciones</h4>
+                    <div class="metric-value" id="h-total">—</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Tokens totales</h4>
+                    <div class="metric-value" id="h-tokens">—</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Latencia prom.</h4>
+                    <div class="metric-value" id="h-latency">—</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Modelos usados</h4>
+                    <div class="metric-value" id="h-models">—</div>
+                </div>
+            </div>
+
+            <div class="history-filters">
+                <label>Filtrar por modelo:</label>
+                <select id="hist-filter"></select>
+                <button class="btn-secondary" id="btn-refresh-history">↺ Actualizar</button>
+            </div>
+
+            <div class="history-table">
+                <div class="history-row header">
+                    <div>Archivo</div>
+                    <div>Modelo</div>
+                    <div>Plantilla</div>
+                    <div>Tokens</div>
+                    <div>Tiempo</div>
+                    <div>Fecha</div>
+                </div>
+                <div id="history-list"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ── Config & State ─────────────────────────────────────────────
+        const API_BASE = '';
+        let appConfig = {};
+        let processResult = null;
+        let currentFile = null;
+        let compareFile = null;
+        let selectedModels = new Set();
+        let selectedFmt = 'pdf';
+        let currentFileType = 'doc';       // 'doc' | 'audio'
+        let compareFileType = 'doc';
+
+        // Audio extensions (updated from API)
+        let AUDIO_EXTS = new Set(['.mp3', '.mp4', '.m4a', '.wav', '.webm', '.ogg', '.mpeg', '.mpga']);
+        const DOC_ACCEPT = '.pdf,.docx';
+        const AUDIO_ACCEPT = '.mp3,.mp4,.m4a,.wav,.webm,.ogg,.mpeg,.mpga';
+
+        // ── Boot ───────────────────────────────────────────────────────
+        document.addEventListener('DOMContentLoaded', async () => {
+            setupNav();
+            setupDrawer();
+            setupTabs();
+            setupFmtChips();
+            setupUpload('drop-zone', 'file-input', 'process');
+            setupUpload('drop-zone-compare', 'file-input-compare', 'compare');
+            setupDownloadButtons();
+            setupHistoryPage();
+            await loadConfig();
         });
-    });
-}
 
-// ── Drawer ─────────────────────────────────────────────────────
-function setupDrawer() {
-    const drawer = document.getElementById('settings-drawer');
-    const overlay = document.getElementById('overlay');
-    const close = () => { drawer.classList.remove('open'); overlay.classList.remove('active'); };
-    document.getElementById('btn-open-drawer').addEventListener('click', () => {
-        drawer.classList.add('open'); overlay.classList.add('active');
-    });
-    document.getElementById('btn-close-drawer').addEventListener('click', close);
-    overlay.addEventListener('click', close);
-    document.getElementById('input-temperature').addEventListener('input', e => {
-        document.getElementById('temp-val').textContent = parseFloat(e.target.value).toFixed(2);
-    });
-}
+        // ── Config ─────────────────────────────────────────────────────
+        async function loadConfig() {
+            try {
+                const res = await fetch(`${API_BASE}/api/config`);
+                if (!res.ok) throw new Error('offline');
+                appConfig = await res.json();
+                if (appConfig.audio_extensions) {
+                    AUDIO_EXTS = new Set(appConfig.audio_extensions);
+                }
+                setStatus('online', '');
+                applyConfig();
+            } catch {
+                setStatus('offline', 'API offline');
+                applyFallbackConfig();
+            }
+        }
 
-// ── Tabs ────────────────────────────────────────────────────────
-function setupTabs() {
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const card = btn.closest('.main-result-card');
-            card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        });
-    });
-}
+        function applyConfig() {
+            document.getElementById('max-size-label').textContent = appConfig.max_file_size_mb || 20;
+            fillSelect('select-model', (appConfig.models || []).map(m => ({ value: m, label: m })));
+            fillSelect('select-template', (appConfig.templates || []).map(t => ({ value: t.value, label: t.label })));
+            fillSelect('select-storage', (appConfig.storage || []).map(s => ({ value: s.value, label: s.label })));
+            buildModelCards(appConfig.models || []);
+        }
 
-// ── Format chips ────────────────────────────────────────────────
-function setupFmtChips() {
-    document.querySelectorAll('.fmt-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-            document.querySelectorAll('.fmt-chip').forEach(c => c.classList.remove('active'));
-            chip.classList.add('active');
-            selectedFmt = chip.dataset.fmt;
-        });
-    });
-}
+        function applyFallbackConfig() {
+            const models = ['GPT-4o', 'Claude 3.5 Sonnet', 'Gemini 1.5 Pro', 'Llama 3.1 70B (Groq)'];
+            fillSelect('select-model', models.map(m => ({ value: m, label: m })));
+            fillSelect('select-template', [
+                { value: 'executive', label: 'Resumen Ejecutivo' },
+                { value: 'technical', label: 'Resumen Técnico' },
+                { value: 'management', label: 'Resumen de Gestión' },
+            ]);
+            fillSelect('select-storage', [
+                { value: 'local', label: '💾 Local' },
+                { value: 'google_drive', label: '☁️ Google Drive' },
+                { value: 'github', label: '🐙 GitHub' },
+            ]);
+            buildModelCards(models);
+        }
 
-// ── File upload ─────────────────────────────────────────────────
-function setupUpload(zoneId, inputId, mode) {
-    const zone = document.getElementById(zoneId);
-    const input = document.getElementById(inputId);
+        function fillSelect(id, opts) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = opts.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+        }
 
-    // Click on zone (but not on button — button triggers input natively)
-    zone.addEventListener('click', e => {
-        if (e.target.tagName === 'BUTTON') { input.click(); return; }
-        if (!e.target.closest('button')) input.click();
-    });
+        function setStatus(state, text) {
+            const dot = document.getElementById('status-dot');
+            dot.className = 'status-dot ' + state;
+            document.getElementById('status-text').textContent = text;
+        }
 
-    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-    zone.addEventListener('drop', e => {
-        e.preventDefault(); zone.classList.remove('drag-over');
-        if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0], mode);
-    });
+        // ── File type toggle ────────────────────────────────────────────
+        function switchFileType(type, mode = 'process') {
+            if (mode === 'process') {
+                currentFileType = type;
+                currentFile = null;
+                document.getElementById('file-input').value = '';
+                document.getElementById('file-preview-area').innerHTML = '';
+                document.getElementById('btn-process').disabled = true;
 
-    input.addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0], mode); });
-}
+                const zone = document.getElementById('drop-zone');
+                const input = document.getElementById('file-input');
+                const notice = document.getElementById('transcription-notice');
 
-function setFile(file, mode) {
-    if (mode === 'process') {
-        currentFile = file;
-        document.getElementById('file-preview-area').innerHTML = fileBadgeHTML(file, 'process');
-        document.getElementById('btn-process').disabled = false;
-    } else {
-        compareFile = file;
-        document.getElementById('file-preview-compare').innerHTML = fileBadgeHTML(file, 'compare');
-        checkCompareReady();
-    }
-}
+                document.getElementById('ftype-doc').classList.toggle('active', type === 'doc');
+                document.getElementById('ftype-audio').classList.toggle('active', type === 'audio');
 
-function fileBadgeHTML(file, mode) {
-    return `<div class="file-badge">
-        📄 <span>${esc(file.name)}</span>
-        <span style="color:var(--text-secondary)">${(file.size/1024).toFixed(1)} KB</span>
+                if (type === 'audio') {
+                    zone.classList.add('audio-mode');
+                    input.accept = AUDIO_ACCEPT;
+                    document.getElementById('upload-icon').textContent = '🎙️';
+                    document.getElementById('upload-title').textContent = 'Arrastra tu archivo de audio';
+                    document.getElementById('upload-hint').innerHTML =
+                        'MP3, MP4, M4A, WAV, WebM, OGG — máx. <span id="max-size-label">' +
+                        (appConfig.max_file_size_mb || 20) + '</span> MB';
+                    notice.classList.add('visible');
+                } else {
+                    zone.classList.remove('audio-mode');
+                    input.accept = DOC_ACCEPT;
+                    document.getElementById('upload-icon').textContent = '📂';
+                    document.getElementById('upload-title').textContent = 'Arrastra tu archivo aquí';
+                    document.getElementById('upload-hint').innerHTML =
+                        'O haz clic para buscar — PDF o DOCX, máx. <span id="max-size-label">' +
+                        (appConfig.max_file_size_mb || 20) + '</span> MB';
+                    notice.classList.remove('visible');
+                }
+            } else {
+                compareFileType = type;
+                compareFile = null;
+                document.getElementById('file-input-compare').value = '';
+                document.getElementById('file-preview-compare').innerHTML = '';
+                checkCompareReady();
+
+                const zone = document.getElementById('drop-zone-compare');
+                const input = document.getElementById('file-input-compare');
+
+                document.getElementById('c-ftype-doc').classList.toggle('active', type === 'doc');
+                document.getElementById('c-ftype-audio').classList.toggle('active', type === 'audio');
+
+                if (type === 'audio') {
+                    zone.classList.add('audio-mode');
+                    input.accept = AUDIO_ACCEPT;
+                    document.getElementById('c-upload-title').textContent = 'Archivo de audio a comparar';
+                    document.getElementById('c-upload-hint').textContent = 'MP3, MP4, M4A, WAV, WebM, OGG';
+                } else {
+                    zone.classList.remove('audio-mode');
+                    input.accept = DOC_ACCEPT;
+                    document.getElementById('c-upload-title').textContent = 'Archivo a comparar';
+                    document.getElementById('c-upload-hint').textContent = 'PDF o DOCX';
+                }
+            }
+        }
+
+        // ── Navigation ─────────────────────────────────────────────────
+        function setupNav() {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                    document.getElementById('page-' + btn.dataset.page).classList.add('active');
+                    if (btn.dataset.page === 'history') loadHistory();
+                });
+            });
+        }
+
+        // ── Drawer ─────────────────────────────────────────────────────
+        function setupDrawer() {
+            const drawer = document.getElementById('settings-drawer');
+            const overlay = document.getElementById('overlay');
+            const close = () => { drawer.classList.remove('open'); overlay.classList.remove('active'); };
+            document.getElementById('btn-open-drawer').addEventListener('click', () => {
+                drawer.classList.add('open'); overlay.classList.add('active');
+            });
+            document.getElementById('btn-close-drawer').addEventListener('click', close);
+            overlay.addEventListener('click', close);
+            document.getElementById('input-temperature').addEventListener('input', e => {
+                document.getElementById('temp-val').textContent = parseFloat(e.target.value).toFixed(2);
+            });
+        }
+
+        // ── Tabs ────────────────────────────────────────────────────────
+        function setupTabs() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const card = btn.closest('.main-result-card');
+                    card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+                });
+            });
+        }
+
+        // ── Format chips ────────────────────────────────────────────────
+        function setupFmtChips() {
+            document.querySelectorAll('.fmt-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.fmt-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    selectedFmt = chip.dataset.fmt;
+                });
+            });
+        }
+
+        // ── File upload ─────────────────────────────────────────────────
+        function setupUpload(zoneId, inputId, mode) {
+            const zone = document.getElementById(zoneId);
+            const input = document.getElementById(inputId);
+
+            zone.addEventListener('click', e => {
+                if (e.target.tagName === 'BUTTON') { input.click(); return; }
+                if (!e.target.closest('button')) input.click();
+            });
+            zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+            zone.addEventListener('drop', e => {
+                e.preventDefault(); zone.classList.remove('drag-over');
+                if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0], mode);
+            });
+            input.addEventListener('change', e => { if (e.target.files[0]) setFile(e.target.files[0], mode); });
+        }
+
+        function isAudioFile(filename) {
+            const ext = '.' + filename.split('.').pop().toLowerCase();
+            return AUDIO_EXTS.has(ext);
+        }
+
+        function setFile(file, mode) {
+            if (mode === 'process') {
+                currentFile = file;
+                document.getElementById('file-preview-area').innerHTML = fileBadgeHTML(file, 'process');
+                document.getElementById('btn-process').disabled = false;
+                // If user drops an audio file while in doc mode, auto-switch
+                if (isAudioFile(file.name) && currentFileType === 'doc') {
+                    switchFileType('audio', 'process');
+                    currentFile = file;
+                    document.getElementById('file-preview-area').innerHTML = fileBadgeHTML(file, 'process');
+                    document.getElementById('btn-process').disabled = false;
+                }
+            } else {
+                compareFile = file;
+                document.getElementById('file-preview-compare').innerHTML = fileBadgeHTML(file, 'compare');
+                if (isAudioFile(file.name) && compareFileType === 'doc') {
+                    switchFileType('audio', 'compare');
+                    compareFile = file;
+                    document.getElementById('file-preview-compare').innerHTML = fileBadgeHTML(file, 'compare');
+                }
+                checkCompareReady();
+            }
+        }
+
+        function fileBadgeHTML(file, mode) {
+            const icon = isAudioFile(file.name) ? '🎙️' : '📄';
+            return `<div class="file-badge">
+        ${icon} <span>${esc(file.name)}</span>
+        <span style="color:var(--text-secondary)">${(file.size / 1024).toFixed(1)} KB</span>
         <button onclick="clearFile('${mode}')" title="Quitar">✕</button>
     </div>`;
-}
+        }
 
-function clearFile(mode) {
-    if (mode === 'process') {
-        currentFile = null;
-        document.getElementById('file-input').value = '';
-        document.getElementById('file-preview-area').innerHTML = '';
-        document.getElementById('btn-process').disabled = true;
-    } else {
-        compareFile = null;
-        document.getElementById('file-input-compare').value = '';
-        document.getElementById('file-preview-compare').innerHTML = '';
-        checkCompareReady();
-    }
-}
+        function clearFile(mode) {
+            if (mode === 'process') {
+                currentFile = null;
+                document.getElementById('file-input').value = '';
+                document.getElementById('file-preview-area').innerHTML = '';
+                document.getElementById('btn-process').disabled = true;
+            } else {
+                compareFile = null;
+                document.getElementById('file-input-compare').value = '';
+                document.getElementById('file-preview-compare').innerHTML = '';
+                checkCompareReady();
+            }
+        }
 
-// ── PROCESS ────────────────────────────────────────────────────
-document.getElementById('btn-process').addEventListener('click', runProcess);
+        // ── PROCESS ────────────────────────────────────────────────────
+        document.getElementById('btn-process').addEventListener('click', runProcess);
 
-async function runProcess() {
-    if (!currentFile) return;
-    const btn = document.getElementById('btn-process');
-    btn.disabled = true;
-    btn.textContent = 'Procesando…';
+        async function runProcess() {
+            if (!currentFile) return;
+            const isAudio = isAudioFile(currentFile.name);
+            const btn = document.getElementById('btn-process');
+            btn.disabled = true;
+            btn.textContent = isAudio ? 'Transcribiendo y analizando…' : 'Procesando…';
 
-    hideError('process-error');
-    document.getElementById('results-container').style.display = 'none';
-    showProgress(true);
-    setStepState(1, 'active'); setProgress(15);
+            hideError('process-error');
+            document.getElementById('results-container').style.display = 'none';
 
-    const fd = new FormData();
-    fd.append('file', currentFile);
-    fd.append('model',       document.getElementById('select-model').value);
-    fd.append('template',    document.getElementById('select-template').value);
-    fd.append('storage',     document.getElementById('select-storage').value);
-    fd.append('custom_prompt', document.getElementById('input-custom-prompt').value.trim());
-    fd.append('temperature', document.getElementById('input-temperature').value);
-    fd.append('max_tokens',  document.getElementById('select-tokens').value);
+            // Adapt progress labels for audio
+            if (isAudio) {
+                document.getElementById('step-1-label').textContent = 'Transcribiendo audio con Whisper…';
+                document.getElementById('step-2-label').textContent = 'Enviando transcripción al modelo de IA…';
+                document.getElementById('progress-fill').classList.add('audio');
+            } else {
+                document.getElementById('step-1-label').textContent = 'Validando y extrayendo texto del documento';
+                document.getElementById('step-2-label').textContent = 'Enviando al modelo de IA para análisis';
+                document.getElementById('progress-fill').classList.remove('audio');
+            }
 
-    // Fake progress ticks while waiting
-    const t1 = setTimeout(() => { setStepState(1, 'done'); setStepState(2, 'active'); setProgress(45); }, 1400);
-    const t2 = setTimeout(() => setProgress(65), 3000);
+            showProgress(true);
+            setStepState(1, 'active'); setProgress(15);
 
-    try {
-        const res = await fetch(`${API_BASE}/api/process`, { method: 'POST', body: fd });
-        const data = await res.json();
-        clearTimeout(t1); clearTimeout(t2);
+            const fd = new FormData();
+            fd.append('file', currentFile);
+            fd.append('model', document.getElementById('select-model').value);
+            fd.append('template', document.getElementById('select-template').value);
+            fd.append('storage', document.getElementById('select-storage').value);
+            fd.append('custom_prompt', document.getElementById('input-custom-prompt').value.trim());
+            fd.append('temperature', document.getElementById('input-temperature').value);
+            fd.append('max_tokens', document.getElementById('select-tokens').value);
+            fd.append('audio_language', document.getElementById('select-audio-language').value);
 
-        setStepState(2, 'done'); setStepState(3, 'active'); setProgress(85);
-        await sleep(350);
-        setStepState(3, 'done'); setProgress(100);
-        await sleep(300);
+            // Audio transcription takes longer — slower fake ticks
+            const delay1 = isAudio ? 4000 : 1400;
+            const delay2 = isAudio ? 9000 : 3000;
 
-        if (!data.success) throw new Error(data.error || 'Error desconocido');
+            const t1 = setTimeout(() => { setStepState(1, 'done'); setStepState(2, 'active'); setProgress(45); }, delay1);
+            const t2 = setTimeout(() => setProgress(65), delay2);
 
-        processResult = data;
-        renderProcessResults(data);
+            try {
+                const res = await fetch(`${API_BASE}/api/process`, { method: 'POST', body: fd });
+                const data = await res.json();
+                clearTimeout(t1); clearTimeout(t2);
 
-    } catch (err) {
-        clearTimeout(t1); clearTimeout(t2);
-        showError('process-error', 'process-error-msg', err.message);
-    } finally {
-        showProgress(false);
-        btn.disabled = false;
-        btn.textContent = 'Generar Resumen';
-    }
-}
+                setStepState(2, 'done'); setStepState(3, 'active'); setProgress(85);
+                await sleep(350);
+                setStepState(3, 'done'); setProgress(100);
+                await sleep(300);
 
-function renderProcessResults(data) {
-    const m = data.metrics;
-    document.getElementById('met-time').textContent    = m.latency   != null ? m.latency + 's'               : '—';
-    document.getElementById('met-tokens').textContent  = m.tokens    != null ? m.tokens.toLocaleString()      : '—';
-    document.getElementById('met-actions').textContent = m.actions   != null ? m.actions                     : '—';
-    document.getElementById('met-words').textContent   = m.word_count!= null ? m.word_count.toLocaleString() : '—';
+                if (!data.success) throw new Error(data.error || 'Error desconocido');
 
-    // Badge
-    const tmplLabel = (appConfig.templates || []).find(t => t.value === document.getElementById('select-template').value);
-    document.getElementById('badge-template').textContent = tmplLabel ? tmplLabel.label : '';
+                processResult = data;
+                renderProcessResults(data);
 
-    // Markdown
-    document.getElementById('summary-markdown').innerHTML = marked.parse(data.summary_markdown || '');
+            } catch (err) {
+                clearTimeout(t1); clearTimeout(t2);
+                showError('process-error', 'process-error-msg', err.message);
+            } finally {
+                showProgress(false);
+                btn.disabled = false;
+                btn.textContent = 'Generar Resumen';
+            }
+        }
 
-    // Actions
-    const ac = document.getElementById('actions-container');
-    if (!data.action_items.length) {
-        ac.innerHTML = '<div class="empty-state"><p>📋</p>No se identificaron tareas específicas.</div>';
-    } else {
-        ac.innerHTML = data.action_items.map((t, i) => {
-            const cls = ({ Alta: 'high', Media: 'medium', Baja: 'low' })[t.priority] || '';
-            return `<div class="action-card ${cls}">
-                <div class="action-task">#${i+1} — ${esc(t.task)}</div>
+        function renderProcessResults(data) {
+            const m = data.metrics;
+            const isAudio = data.is_audio;
+
+            document.getElementById('met-time').textContent = m.latency != null ? m.latency + 's' : '—';
+            document.getElementById('met-tokens').textContent = m.tokens != null ? m.tokens.toLocaleString() : '—';
+            document.getElementById('met-actions').textContent = m.actions != null ? m.actions : '—';
+            document.getElementById('met-words').textContent = m.word_count != null ? m.word_count.toLocaleString() : '—';
+
+            // Audio: change "Palabras" label to "Palabras transcritas"
+            document.getElementById('mc-words-label').textContent = isAudio ? '🎙️ Palabras transcritas' : '📄 Palabras';
+
+            // Audio badge on result card
+            document.getElementById('badge-audio').style.display = isAudio ? '' : 'none';
+
+            // Badge de plantilla
+            const tmplLabel = (appConfig.templates || []).find(t => t.value === document.getElementById('select-template').value);
+            document.getElementById('badge-template').textContent = tmplLabel ? tmplLabel.label : '';
+
+            // Markdown
+            document.getElementById('summary-markdown').innerHTML = marked.parse(data.summary_markdown || '');
+
+            // Actions
+            const ac = document.getElementById('actions-container');
+            if (!data.action_items.length) {
+                ac.innerHTML = '<div class="empty-state"><p>📋</p>No se identificaron tareas específicas.</div>';
+            } else {
+                ac.innerHTML = data.action_items.map((t, i) => {
+                    const cls = ({ Alta: 'high', Media: 'medium', Baja: 'low' })[t.priority] || '';
+                    return `<div class="action-card ${cls}">
+                <div class="action-task">#${i + 1} — ${esc(t.task)}</div>
                 <div class="action-meta">
                     <span>👤 ${esc(t.owner || 'Sin asignar')}</span>
                     <span>🎯 ${esc(t.priority)}</span>
                     ${t.due_date ? `<span>📅 ${esc(t.due_date)}</span>` : ''}
                 </div>
             </div>`;
-        }).join('');
-    }
+                }).join('');
+            }
 
-    // JSON
-    document.getElementById('json-code').textContent = JSON.stringify(JSON.parse(data.json_content), null, 2);
-    hljs.highlightAll();
+            // JSON
+            document.getElementById('json-code').textContent = JSON.stringify(JSON.parse(data.json_content), null, 2);
+            hljs.highlightAll();
 
-    // Storage card
-    const sr = data.storage;
-    const sc = document.getElementById('storage-card');
-    sc.style.display = 'block';
-    document.getElementById('storage-info').innerHTML = sr.success
-        ? `<div class="storage-ok">✓ Guardado</div>
+            // Storage
+            const sr = data.storage;
+            const sc = document.getElementById('storage-card');
+            sc.style.display = 'block';
+            document.getElementById('storage-info').innerHTML = sr.success
+                ? `<div class="storage-ok">✓ Guardado</div>
            <div class="sc-row"><div class="sc-label">Destino</div><div class="sc-val">${esc(sr.target)}</div></div>
            <div class="sc-row"><div class="sc-label">Ruta</div><div class="sc-val">${esc(sr.location)}</div></div>
            ${sr.url ? `<div class="sc-row"><a href="${esc(sr.url)}" target="_blank" style="color:var(--accent-color);font-size:0.8rem;">Ver archivo ↗</a></div>` : ''}`
-        : `<div class="storage-err">⚠ Error al guardar</div><div style="font-size:0.8rem;color:var(--text-secondary);">${esc(sr.error || '')}</div>`;
+                : `<div class="storage-err">⚠ Error al guardar</div><div style="font-size:0.8rem;color:var(--text-secondary);">${esc(sr.error || '')}</div>`;
 
-    document.getElementById('results-container').style.display = 'block';
-    document.getElementById('results-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
+            document.getElementById('results-container').style.display = 'block';
+            document.getElementById('results-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
-// ── Download ────────────────────────────────────────────────────
-function setupDownloadButtons() {
-    document.getElementById('btn-download').addEventListener('click', downloadExport);
-    document.getElementById('btn-download-json').addEventListener('click', () => {
-        if (!processResult) return;
-        downloadBlob(processResult.json_content, `${processResult.filename_base}.json`, 'application/json');
-    });
-}
+        // ── Download ────────────────────────────────────────────────────
+        function setupDownloadButtons() {
+            document.getElementById('btn-download').addEventListener('click', downloadExport);
+            document.getElementById('btn-download-json').addEventListener('click', () => {
+                if (!processResult) return;
+                downloadBlob(processResult.json_content, `${processResult.filename_base}.json`, 'application/json');
+            });
+        }
 
-async function downloadExport() {
-    if (!processResult) return;
-    const btn = document.getElementById('btn-download');
-    btn.disabled = true; btn.textContent = '…';
-    try {
-        const res = await fetch(`${API_BASE}/api/export`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                format: selectedFmt,
-                summary_markdown: processResult.summary_markdown,
-                filename_base: processResult.filename_base,
-                json_content: processResult.json_content,
-            }),
-        });
-        if (!res.ok) throw new Error(await res.text());
-        const blob = await res.blob();
-        const ext = { pdf: 'pdf', markdown: 'md', docx: 'docx' }[selectedFmt];
-        downloadBlob(blob, `${processResult.filename_base}.${ext}`);
-    } catch (err) {
-        alert('Error al exportar: ' + err.message);
-    } finally {
-        btn.disabled = false; btn.textContent = '↓ Descargar';
-    }
-}
+        async function downloadExport() {
+            if (!processResult) return;
+            const btn = document.getElementById('btn-download');
+            btn.disabled = true; btn.textContent = '…';
+            try {
+                const res = await fetch(`${API_BASE}/api/export`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        format: selectedFmt,
+                        summary_markdown: processResult.summary_markdown,
+                        filename_base: processResult.filename_base,
+                        source_filename: processResult.source_filename,
+                        json_content: processResult.json_content,
+                        template: document.getElementById('select-template').value,
+                    }),
+                });
+                if (!res.ok) throw new Error(await res.text());
+                const blob = await res.blob();
+                const ext = { pdf: 'pdf', markdown: 'md', docx: 'docx' }[selectedFmt];
+                downloadBlob(blob, `${processResult.filename_base}.${ext}`);
+            } catch (err) {
+                alert('Error al exportar: ' + err.message);
+            } finally {
+                btn.disabled = false; btn.textContent = '↓ Descargar';
+            }
+        }
 
-function downloadBlob(data, filename, mime) {
-    const blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'application/octet-stream' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = filename; a.click();
-    URL.revokeObjectURL(url);
-}
+        function downloadBlob(data, filename, mime) {
+            const blob = data instanceof Blob ? data : new Blob([data], { type: mime || 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename; a.click();
+            URL.revokeObjectURL(url);
+        }
 
-// ── COMPARE ────────────────────────────────────────────────────
-function buildModelCards(models) {
-    const grid = document.getElementById('model-selector-grid');
-    grid.innerHTML = '';
-    models.forEach(m => {
-        const card = document.createElement('div');
-        card.className = 'model-card';
-        card.dataset.model = m;
-        // Extract provider hint from model name
-        const provider = m.includes('GPT') ? 'OpenAI'
-            : m.includes('Claude') ? 'Anthropic'
-            : m.includes('Gemini') ? 'Google'
-            : m.includes('Groq') ? 'Groq'
-            : m.includes('Local') ? 'Ollama'
-            : '';
-        card.innerHTML = `<h4>${esc(m)}</h4>${provider ? `<p>${provider}</p>` : ''}`;
-        card.addEventListener('click', () => {
-            if (selectedModels.has(m)) { selectedModels.delete(m); card.classList.remove('selected'); }
-            else { selectedModels.add(m); card.classList.add('selected'); }
-            checkCompareReady();
-        });
-        grid.appendChild(card);
-    });
-}
+        // ── COMPARE ────────────────────────────────────────────────────
+        function buildModelCards(models) {
+            const grid = document.getElementById('model-selector-grid');
+            grid.innerHTML = '';
+            models.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'model-card';
+                card.dataset.model = m;
+                const provider = m.includes('GPT') ? 'OpenAI'
+                    : m.includes('Claude') ? 'Anthropic'
+                        : m.includes('Gemini') ? 'Google'
+                            : m.includes('Groq') ? 'Groq'
+                                : m.includes('Local') ? 'Ollama' : '';
+                card.innerHTML = `<h4>${esc(m)}</h4>${provider ? `<p>${provider}</p>` : ''}`;
+                card.addEventListener('click', () => {
+                    if (selectedModels.has(m)) { selectedModels.delete(m); card.classList.remove('selected'); }
+                    else { selectedModels.add(m); card.classList.add('selected'); }
+                    checkCompareReady();
+                });
+                grid.appendChild(card);
+            });
+        }
 
-function checkCompareReady() {
-    document.getElementById('btn-compare').disabled = !(compareFile && selectedModels.size >= 2);
-}
+        function checkCompareReady() {
+            document.getElementById('btn-compare').disabled = !(compareFile && selectedModels.size >= 2);
+        }
 
-document.getElementById('btn-compare').addEventListener('click', runComparison);
+        document.getElementById('btn-compare').addEventListener('click', runComparison);
 
-async function runComparison() {
-    if (!compareFile || selectedModels.size < 2) return;
-    const btn = document.getElementById('btn-compare');
-    btn.disabled = true; btn.textContent = `Comparando ${selectedModels.size} modelos…`;
-    hideError('compare-error');
+        async function runComparison() {
+            if (!compareFile || selectedModels.size < 2) return;
+            const btn = document.getElementById('btn-compare');
+            btn.disabled = true;
+            btn.textContent = `Comparando ${selectedModels.size} modelos…`;
+            hideError('compare-error');
 
-    const container = document.getElementById('comparison-results');
-    container.style.display = 'grid';
-    container.innerHTML = '';
+            const container = document.getElementById('comparison-results');
+            container.style.display = 'grid';
+            container.innerHTML = '';
 
-    // Placeholders
-    selectedModels.forEach(m => {
-        const card = document.createElement('div');
-        card.className = 'compare-result-card';
-        card.id = `cr-${CSS.escape(m)}`;
-        card.innerHTML = `
+            selectedModels.forEach(m => {
+                const card = document.createElement('div');
+                card.className = 'compare-result-card';
+                card.id = `cr-${CSS.escape(m)}`;
+                card.innerHTML = `
             <div class="compare-header"><h3>${esc(m)}</h3><div class="compare-metrics"><span>⏳ Procesando…</span></div></div>
             <div class="compare-body compare-placeholder"><div class="spinner"></div><span>Generando análisis…</span></div>`;
-        container.appendChild(card);
-    });
+                container.appendChild(card);
+            });
 
-    const fd = new FormData();
-    fd.append('file', compareFile);
-    fd.append('models', JSON.stringify([...selectedModels]));
-    fd.append('template', document.getElementById('select-template').value);
-    fd.append('custom_prompt', document.getElementById('input-custom-prompt').value.trim());
+            const fd = new FormData();
+            fd.append('file', compareFile);
+            fd.append('models', JSON.stringify([...selectedModels]));
+            fd.append('template', document.getElementById('select-template').value);
+            fd.append('custom_prompt', document.getElementById('input-custom-prompt').value.trim());
+            fd.append('audio_language', document.getElementById('select-audio-language').value);
 
-    try {
-        const res = await fetch(`${API_BASE}/api/compare`, { method: 'POST', body: fd });
-        const data = await res.json();
-        if (!data.success) throw new Error(data.error || 'Error desconocido');
+            try {
+                const res = await fetch(`${API_BASE}/api/compare`, { method: 'POST', body: fd });
+                const data = await res.json();
+                if (!data.success) throw new Error(data.error || 'Error desconocido');
 
-        Object.entries(data.results).forEach(([label, r]) => {
-            const card = document.getElementById(`cr-${CSS.escape(label)}`);
-            if (!card) return;
-            card.innerHTML = `
+                Object.entries(data.results).forEach(([label, r]) => {
+                    const card = document.getElementById(`cr-${CSS.escape(label)}`);
+                    if (!card) return;
+                    card.innerHTML = `
                 <div class="compare-header">
                     <h3>${esc(label)}</h3>
                     <div class="compare-metrics">
                         ${r.latency != null ? `<span>⏱ ${r.latency}s</span>` : ''}
-                        ${r.tokens  != null ? `<span>🔢 ${r.tokens.toLocaleString()}</span>` : ''}
+                        ${r.tokens != null ? `<span>🔢 ${r.tokens.toLocaleString()}</span>` : ''}
                         <span>📋 ${r.action_items} tareas</span>
                     </div>
                 </div>
                 <div class="compare-body markdown-body">${marked.parse(r.summary_markdown || '')}</div>`;
-        });
-    } catch (err) {
-        showError('compare-error', 'compare-error-msg', err.message);
-        container.style.display = 'none';
-    } finally {
-        btn.disabled = false; btn.textContent = 'Comparar Modelos';
-    }
-}
+                });
+            } catch (err) {
+                showError('compare-error', 'compare-error-msg', err.message);
+                container.style.display = 'none';
+            } finally {
+                btn.disabled = false; btn.textContent = 'Comparar Modelos';
+            }
+        }
 
-// ── HISTORY ────────────────────────────────────────────────────
-function setupHistoryPage() {
-    document.getElementById('btn-refresh-history').addEventListener('click', loadHistory);
-    document.getElementById('hist-filter').addEventListener('change', renderHistoryRows);
-}
+        // ── HISTORY ────────────────────────────────────────────────────
+        function setupHistoryPage() {
+            document.getElementById('btn-refresh-history').addEventListener('click', loadHistory);
+            document.getElementById('hist-filter').addEventListener('change', renderHistoryRows);
+        }
 
-let historyRecords = [];
+        let historyRecords = [];
 
-async function loadHistory() {
-    try {
-        const res = await fetch(`${API_BASE}/api/history`);
-        const data = await res.json();
-        historyRecords = (data.records || []).reverse();
-        updateHistoryStats();
-        buildHistoryFilter();
-        renderHistoryRows();
-    } catch {
-        document.getElementById('history-list').innerHTML =
-            '<div class="empty-state"><p>⚠️</p>No se pudo cargar el historial. ¿Está la API activa?</div>';
-    }
-}
+        async function loadHistory() {
+            try {
+                const res = await fetch(`${API_BASE}/api/history`);
+                const data = await res.json();
+                historyRecords = (data.records || []).reverse();
+                updateHistoryStats();
+                buildHistoryFilter();
+                renderHistoryRows();
+            } catch {
+                document.getElementById('history-list').innerHTML =
+                    '<div class="empty-state"><p>⚠️</p>No se pudo cargar el historial. ¿Está la API activa?</div>';
+            }
+        }
 
-function updateHistoryStats() {
-    const recs = historyRecords;
-    if (!recs.length) return;
-    const totalTokens = recs.reduce((a, r) => a + (r.tokens_total || 0), 0);
-    const avgLatency  = recs.reduce((a, r) => a + (r.latency_seconds || 0), 0) / recs.length;
-    const uniqueModels = new Set(recs.map(r => r.model_id)).size;
-    document.getElementById('h-total').textContent   = recs.length;
-    document.getElementById('h-tokens').textContent  = totalTokens.toLocaleString();
-    document.getElementById('h-latency').textContent = avgLatency.toFixed(1) + 's';
-    document.getElementById('h-models').textContent  = uniqueModels;
-}
+        function updateHistoryStats() {
+            const recs = historyRecords;
+            if (!recs.length) return;
+            const totalTokens = recs.reduce((a, r) => a + (r.tokens_total || 0), 0);
+            const avgLatency = recs.reduce((a, r) => a + (r.latency_seconds || 0), 0) / recs.length;
+            const uniqueModels = new Set(recs.map(r => r.model_id)).size;
+            document.getElementById('h-total').textContent = recs.length;
+            document.getElementById('h-tokens').textContent = totalTokens.toLocaleString();
+            document.getElementById('h-latency').textContent = avgLatency.toFixed(1) + 's';
+            document.getElementById('h-models').textContent = uniqueModels;
+        }
 
-function buildHistoryFilter() {
-    const models = ['', ...new Set(historyRecords.map(r => r.model_id))];
-    document.getElementById('hist-filter').innerHTML = models.map(m =>
-        `<option value="${esc(m)}">${m ? esc(m) : 'Todos los modelos'}</option>`
-    ).join('');
-}
+        function buildHistoryFilter() {
+            const models = ['', ...new Set(historyRecords.map(r => r.model_id))];
+            document.getElementById('hist-filter').innerHTML = models.map(m =>
+                `<option value="${esc(m)}">${m ? esc(m) : 'Todos los modelos'}</option>`
+            ).join('');
+        }
 
-function renderHistoryRows() {
-    const filter = document.getElementById('hist-filter').value;
-    const rows = filter ? historyRecords.filter(r => r.model_id === filter) : historyRecords;
-    const list = document.getElementById('history-list');
+        function renderHistoryRows() {
+            const filter = document.getElementById('hist-filter').value;
+            const rows = filter ? historyRecords.filter(r => r.model_id === filter) : historyRecords;
+            const list = document.getElementById('history-list');
 
-    if (!rows.length) {
-        list.innerHTML = '<div class="empty-state"><p>📂</p>No hay registros para este filtro.</div>';
-        return;
-    }
+            if (!rows.length) {
+                list.innerHTML = '<div class="empty-state"><p>📂</p>No hay registros para este filtro.</div>';
+                return;
+            }
 
-    list.innerHTML = rows.map(r => {
-        const date = new Date(r.executed_at).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
-        const tmpl = r.template ? r.template.charAt(0).toUpperCase() + r.template.slice(1) : '—';
-        return `<div class="history-row" title="${esc(r.summary_snippet || '')}">
-            <div class="h-filename">${esc(r.filename)}</div>
+            list.innerHTML = rows.map(r => {
+                const date = new Date(r.executed_at).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
+                const tmpl = r.template ? r.template.charAt(0).toUpperCase() + r.template.slice(1) : '—';
+                const icon = isAudioFile(r.filename) ? '🎙️ ' : '';
+                return `<div class="history-row" title="${esc(r.summary_snippet || '')}">
+            <div class="h-filename">${icon}${esc(r.filename)}</div>
             <div class="h-model">${esc(r.model_id)}</div>
             <div><span class="badge badge-teal">${esc(tmpl)}</span></div>
             <div class="h-num">${(r.tokens_total || 0).toLocaleString()}</div>
             <div class="h-num">${(r.latency_seconds || 0).toFixed(1)}s</div>
             <div class="h-date">${date}</div>
         </div>`;
-    }).join('');
-}
+            }).join('');
+        }
 
-// ── Progress helpers ────────────────────────────────────────────
-function showProgress(visible) {
-    const el = document.getElementById('progress-section');
-    el.classList.toggle('visible', visible);
-    if (visible) {
-        ['step-1','step-2','step-3'].forEach(id => {
-            document.getElementById(id).className = 'step-item';
-        });
-        ['sn-1','sn-2','sn-3'].forEach((id, i) => {
-            document.getElementById(id).textContent = i + 1;
-        });
-        setProgress(0);
-    }
-}
+        // ── Progress helpers ────────────────────────────────────────────
+        function showProgress(visible) {
+            const el = document.getElementById('progress-section');
+            el.classList.toggle('visible', visible);
+            if (visible) {
+                ['step-1', 'step-2', 'step-3'].forEach(id => { document.getElementById(id).className = 'step-item'; });
+                ['sn-1', 'sn-2', 'sn-3'].forEach((id, i) => { document.getElementById(id).textContent = i + 1; });
+                setProgress(0);
+            }
+        }
+        function setProgress(pct) { document.getElementById('progress-fill').style.width = pct + '%'; }
+        function setStepState(n, state) {
+            const step = document.getElementById(`step-${n}`);
+            const num = document.getElementById(`sn-${n}`);
+            step.className = `step-item ${state}`;
+            if (state === 'done') num.textContent = '✓';
+        }
 
-function setProgress(pct) {
-    document.getElementById('progress-fill').style.width = pct + '%';
-}
+        // ── Error helpers ───────────────────────────────────────────────
+        function showError(bannerId, msgId, msg) {
+            document.getElementById(msgId).textContent = msg;
+            document.getElementById(bannerId).classList.add('visible');
+        }
+        function hideError(bannerId) { document.getElementById(bannerId).classList.remove('visible'); }
 
-function setStepState(n, state) {
-    const step = document.getElementById(`step-${n}`);
-    const num  = document.getElementById(`sn-${n}`);
-    step.className = `step-item ${state}`;
-    if (state === 'done') num.textContent = '✓';
-}
-
-// ── Error helpers ───────────────────────────────────────────────
-function showError(bannerId, msgId, msg) {
-    document.getElementById(msgId).textContent = msg;
-    document.getElementById(bannerId).classList.add('visible');
-}
-
-function hideError(bannerId) {
-    document.getElementById(bannerId).classList.remove('visible');
-}
-
-// ── Utils ───────────────────────────────────────────────────────
-function esc(s) {
-    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-</script>
+        // ── Utils ───────────────────────────────────────────────────────
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+    </script>
 </body>
+
 </html>

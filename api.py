@@ -1,16 +1,10 @@
 """
 Flask API Server — Meeting Intelligence Platform
-Reemplaza el frontend de Streamlit con HTML/CSS/JS puro.
-
-Estructura esperada (coloca estos archivos en la raíz del proyecto):
-  api_server.py       ← este archivo
-  static/
-    index.html        ← el frontend
+Supports PDF, DOCX, and audio files (mp3, mp4, m4a, wav, webm, ogg).
 
 Ejecutar:
-  pip install flask flask-cors
-  python api_server.py
-  → http://localhost:5000
+  pip install flask flask-cors openai>=1.30.0
+  python api_server.py  →  http://localhost:5000
 """
 from __future__ import annotations
 import sys, json, traceback
@@ -37,21 +31,26 @@ configure_logging(settings.log_level)
 app = Flask(__name__, static_folder="static")
 CORS(app)
 
-# ── Frontend ──────────────────────────────────────────────────────────────────
+# Audio extensions for frontend hints
+AUDIO_EXTENSIONS = {".mp3", ".mp4", ".m4a", ".wav", ".webm", ".ogg", ".mpeg", ".mpga"}
+
+
+# ── Frontend ───────────────────────────────────────────────────────────────────
 
 @app.route("/")
 def index():
     return send_from_directory("static", "index.html")
 
-# ── /api/config ───────────────────────────────────────────────────────────────
+
+# ── /api/config ────────────────────────────────────────────────────────────────
 
 @app.route("/api/config")
 def get_config():
     return jsonify({
-        "app_name":        settings.app_name,
-        "app_version":     settings.app_version,
+        "app_name":         settings.app_name,
+        "app_version":      settings.app_version,
         "max_file_size_mb": settings.max_file_size_mb,
-        "models":   list(settings.model_catalogue.keys()),
+        "models":  list(settings.model_catalogue.keys()),
         "templates": [
             {"value": "executive",  "label": "Resumen Ejecutivo"},
             {"value": "technical",  "label": "Resumen Técnico"},
@@ -62,28 +61,35 @@ def get_config():
             {"value": "google_drive", "label": "☁️ Google Drive"},
             {"value": "github",       "label": "🐙 GitHub"},
         ],
+        "audio_extensions": sorted(AUDIO_EXTENSIONS),
+        "doc_extensions":   [".pdf", ".docx"],
     })
 
-# ── /api/process ──────────────────────────────────────────────────────────────
+
+# ── /api/process ───────────────────────────────────────────────────────────────
 
 @app.route("/api/process", methods=["POST"])
 def process_meeting():
     if "file" not in request.files:
         return jsonify({"error": "No se encontró el archivo"}), 400
 
-    file        = request.files["file"]
-    model_label = request.form.get("model",       list(settings.model_catalogue.keys())[0])
-    template_s  = request.form.get("template",    "executive")
-    storage_s   = request.form.get("storage",     "local")
-    custom_p    = request.form.get("custom_prompt", "").strip() or None
-    temperature = float(request.form.get("temperature", 0.3))
-    max_tokens  = int(request.form.get("max_tokens",   4096))
+    file         = request.files["file"]
+    model_label  = request.form.get("model",          list(settings.model_catalogue.keys())[0])
+    template_s   = request.form.get("template",       "executive")
+    storage_s    = request.form.get("storage",        "local")
+    custom_p     = request.form.get("custom_prompt",  "").strip() or None
+    temperature  = float(request.form.get("temperature", 0.3))
+    max_tokens   = int(request.form.get("max_tokens",   4096))
+    audio_lang   = request.form.get("audio_language",  "es")
 
     try:
         template = TemplateType(template_s)
         storage  = StorageTarget(storage_s)
     except ValueError as e:
         return jsonify({"error": f"Parámetro inválido: {e}"}), 400
+
+    # Detect if this is an audio file so we can tell the frontend
+    is_audio = Path(file.filename).suffix.lower() in AUDIO_EXTENSIONS
 
     try:
         orchestrator = MeetingOrchestrator()
@@ -96,6 +102,7 @@ def process_meeting():
             custom_instructions=custom_p,
             temperature=temperature,
             max_tokens=max_tokens,
+            audio_language=audio_lang,
         )
 
         llm   = summary.llm_response_meta
@@ -112,9 +119,11 @@ def process_meeting():
 
         return jsonify({
             "success":          True,
+            "is_audio":         is_audio,
             "summary_markdown": summary.summary_markdown,
             "action_items":     tasks,
             "filename_base":    bundle.filename_base,
+            "source_filename":  summary.document_metadata.filename,
             "json_content":     bundle.json_content,
             "metrics": {
                 "latency":    round(llm.latency_seconds, 1) if llm else None,
@@ -134,7 +143,8 @@ def process_meeting():
     except Exception as e:
         return jsonify({"error": str(e), "detail": traceback.format_exc()}), 500
 
-# ── /api/export ───────────────────────────────────────────────────────────────
+
+# ── /api/export ────────────────────────────────────────────────────────────────
 
 @app.route("/api/export", methods=["POST"])
 def export_summary():
@@ -142,10 +152,11 @@ def export_summary():
     if not data:
         return jsonify({"error": "JSON requerido"}), 400
 
-    fmt_s            = data.get("format", "pdf")
+    fmt_s            = data.get("format",          "pdf")
     summary_markdown = data.get("summary_markdown", "")
-    filename_base    = data.get("filename_base", "meeting_summary")
-    json_content     = data.get("json_content", "{}")
+    filename_base    = data.get("filename_base",   "resumen")
+    source_filename  = data.get("source_filename", filename_base)
+    template_s       = data.get("template",        "executive")
 
     try:
         fmt = ExportFormat(fmt_s)
@@ -153,23 +164,23 @@ def export_summary():
         return jsonify({"error": f"Formato inválido: {fmt_s}"}), 400
 
     try:
-        # Reconstruct a minimal MeetingSummary for the export service
         summary = MeetingSummary(
-            template_used=TemplateType.EXECUTIVE,
+            template_used=TemplateType(template_s) if template_s in [t.value for t in TemplateType] else TemplateType.EXECUTIVE,
             model_config_used=LLMConfig(
                 provider=ModelProvider.ANTHROPIC,
                 model_id="claude-3-5-sonnet-20241022",
             ),
             document_metadata=DocumentMetadata(
-                filename=filename_base,
+                filename=source_filename,
                 file_size_bytes=0,
-                extension=".md",
+                extension=Path(source_filename).suffix or ".md",
             ),
             summary_markdown=summary_markdown,
             action_items=ActionItemList(),
         )
 
         content_bytes, extension = ExportService().export_to_format(summary, fmt)
+        download_name = f"{filename_base}.{extension}"
 
         mime_map = {
             "md":   "text/markdown",
@@ -181,7 +192,7 @@ def export_summary():
             content_bytes,
             mimetype=mime_map.get(extension, "application/octet-stream"),
             headers={
-                "Content-Disposition": f'attachment; filename="{filename_base}.{extension}"',
+                "Content-Disposition": f'attachment; filename="{download_name}"',
                 "Content-Length":      str(len(content_bytes)),
             },
         )
@@ -189,7 +200,8 @@ def export_summary():
     except Exception as e:
         return jsonify({"error": str(e), "detail": traceback.format_exc()}), 500
 
-# ── /api/compare ──────────────────────────────────────────────────────────────
+
+# ── /api/compare ───────────────────────────────────────────────────────────────
 
 @app.route("/api/compare", methods=["POST"])
 def compare_models():
@@ -197,9 +209,10 @@ def compare_models():
         return jsonify({"error": "No se encontró el archivo"}), 400
 
     file        = request.files["file"]
-    models_json = request.form.get("models",   "[]")
-    template_s  = request.form.get("template", "executive")
-    custom_p    = request.form.get("custom_prompt", "").strip() or None
+    models_json = request.form.get("models",         "[]")
+    template_s  = request.form.get("template",       "executive")
+    custom_p    = request.form.get("custom_prompt",  "").strip() or None
+    audio_lang  = request.form.get("audio_language", "es")
 
     try:
         model_labels = json.loads(models_json)
@@ -218,6 +231,7 @@ def compare_models():
             model_labels=model_labels,
             template_type=template,
             custom_instructions=custom_p,
+            audio_language=audio_lang,
         )
 
         serialized = {
@@ -235,7 +249,8 @@ def compare_models():
     except Exception as e:
         return jsonify({"error": str(e), "detail": traceback.format_exc()}), 500
 
-# ── /api/history ──────────────────────────────────────────────────────────────
+
+# ── /api/history ───────────────────────────────────────────────────────────────
 
 @app.route("/api/history")
 def get_history():
@@ -262,7 +277,8 @@ def get_history():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
-# ── Entrypoint ────────────────────────────────────────────────────────────────
+
+# ── Entrypoint ─────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
     Path("static").mkdir(exist_ok=True)

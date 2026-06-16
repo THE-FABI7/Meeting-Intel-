@@ -25,12 +25,20 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     max_file_size_mb: int = Field(default=20, ge=1, le=200)
-    allowed_extensions: list[str] = Field(default=[".pdf", ".docx"])
+    allowed_extensions: list[str] = Field(default=[".pdf", ".docx", ".mp3", ".mp4", ".m4a", ".wav", ".webm", ".ogg", ".mpeg", ".mpga"])
 
     output_dir: Path = Path("exports")
     history_file: Path = Path("exports/history.json")
 
-    openai_api_key: Optional[str] = None
+    # ── faster-whisper (transcripción local) ──────────────────────────────────
+    # Modelos: tiny | base | small | medium | large-v2 | large-v3
+    whisper_model_size: str = "small"
+    # Dispositivo: auto | cpu | cuda
+    whisper_device: str = "auto"
+    # Tipo de cómputo: int8 (CPU rápido) | float16 (GPU) | float32
+    whisper_compute_type: str = "int8"
+
+    openai_api_key: Optional[str] = None   # solo para LLM GPT — NO para audio
     anthropic_api_key: Optional[str] = None
     gemini_api_key: Optional[str] = None
     groq_api_key: Optional[str] = None

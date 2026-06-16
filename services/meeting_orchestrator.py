@@ -1,14 +1,16 @@
 """
 MeetingOrchestrator — top-level application service (Facade).
 
-This is the single entry point for the UI layer. It composes all lower-level
-services and providers, shielding the UI from implementation details.
+Coordinates the full pipeline:
+  validate → extract (doc or audio) → generate → export → store → record
 
-Following Clean Architecture: the UI depends on this orchestrator,
-which depends on interfaces, never on concrete implementations directly.
+Audio files are transparently supported: Whisper transcribes them first,
+then the transcript flows through the same AI summarisation pipeline.
 """
 from __future__ import annotations
+
 from typing import Optional
+
 from config.settings import get_settings
 from models.domain import (
     ExportBundle, LLMConfig, MeetingSummary, ModelProvider,
@@ -29,14 +31,19 @@ settings = get_settings()
 
 class MeetingOrchestrator:
     """
-    Facade that coordinates the full meeting intelligence pipeline:
-    validate → extract → generate → export → store → record
+    Facade that coordinates the full meeting intelligence pipeline.
+    Now supports PDF, DOCX, and audio files (mp3, mp4, m4a, wav, webm, ogg).
     """
 
     def __init__(self) -> None:
-        self._doc_service = DocumentService()
-        self._ai_service = AIService()
-        self._export_service = ExportService()
+        # Pass OpenAI key so DocumentService can use Whisper for audio files
+        self._doc_service     = DocumentService(
+            whisper_model_size=settings.whisper_model_size,
+            whisper_device=settings.whisper_device,
+            whisper_compute_type=settings.whisper_compute_type,
+        )
+        self._ai_service      = AIService()
+        self._export_service  = ExportService()
         self._history_service = HistoryService(settings.history_file)
 
     def process(
@@ -49,19 +56,21 @@ class MeetingOrchestrator:
         custom_instructions: Optional[str] = None,
         temperature: float = 0.3,
         max_tokens: int = 4096,
+        audio_language: str = "es",
     ) -> tuple[MeetingSummary, ExportBundle, StorageResult]:
         """
         Execute the full processing pipeline.
 
         Args:
             file_bytes: Raw uploaded file content.
-            filename: Original filename.
+            filename: Original filename (determines parser/transcriber).
             model_label: Human-readable model name from catalogue.
             template_type: Which summary structure to use.
             storage_target: Where to persist the output.
             custom_instructions: Optional extra user prompt.
             temperature: LLM temperature setting.
             max_tokens: Max tokens for LLM response.
+            audio_language: BCP-47 code passed to Whisper (default 'es').
 
         Returns:
             Tuple of (MeetingSummary, ExportBundle, StorageResult)
@@ -77,8 +86,8 @@ class MeetingOrchestrator:
         # 2. Build LLM config
         llm_config = self._build_llm_config(model_label, temperature, max_tokens)
 
-        # 3. Extract document text
-        document = self._doc_service.extract(file_bytes, filename)
+        # 3. Extract text (PDF/DOCX) or transcribe (audio)
+        document = self._doc_service.extract(file_bytes, filename, language=audio_language)
 
         # 4. Generate AI summary
         summary = self._ai_service.generate_summary(
@@ -116,9 +125,10 @@ class MeetingOrchestrator:
         model_labels: list[str],
         template_type: TemplateType,
         custom_instructions: Optional[str] = None,
+        audio_language: str = "es",
     ) -> dict[str, MeetingSummary]:
         """
-        Run the same document through multiple models and return all summaries.
+        Run the same document/audio through multiple models.
         Storage for comparisons always goes to local to avoid quota issues.
         """
         results: dict[str, MeetingSummary] = {}
@@ -132,11 +142,14 @@ class MeetingOrchestrator:
                     template_type=template_type,
                     storage_target=StorageTarget.LOCAL,
                     custom_instructions=custom_instructions,
+                    audio_language=audio_language,
                 )
                 results[label] = summary
             except Exception as e:
                 log.error("comparison_model_failed", model=label, error=str(e))
         return results
+
+    # ── Private ───────────────────────────────────────────────────────────────
 
     def _build_llm_config(self, model_label: str, temperature: float, max_tokens: int) -> LLMConfig:
         model_id = settings.model_catalogue.get(model_label)
@@ -144,7 +157,7 @@ class MeetingOrchestrator:
             raise ValueError(f"Model '{model_label}' not found in catalogue.")
 
         provider = self._infer_provider(model_id)
-        api_key = self._get_api_key(provider)
+        api_key  = self._get_api_key(provider)
 
         return LLMConfig(
             provider=provider,
@@ -157,7 +170,6 @@ class MeetingOrchestrator:
 
     @staticmethod
     def _infer_provider(model_id: str) -> ModelProvider:
-        """Derive provider from LiteLLM model string prefix."""
         if model_id.startswith("gemini/"):
             return ModelProvider.GEMINI
         elif model_id.startswith("groq/"):
@@ -171,15 +183,14 @@ class MeetingOrchestrator:
 
     def _get_api_key(self, provider: ModelProvider) -> Optional[str]:
         key_map = {
-            ModelProvider.OPENAI: settings.openai_api_key,
+            ModelProvider.OPENAI:    settings.openai_api_key,
             ModelProvider.ANTHROPIC: settings.anthropic_api_key,
-            ModelProvider.GEMINI: settings.gemini_api_key,
-            ModelProvider.GROQ: settings.groq_api_key,
+            ModelProvider.GEMINI:    settings.gemini_api_key,
+            ModelProvider.GROQ:      settings.groq_api_key,
         }
         return key_map.get(provider)
 
     def _save_bundle(self, storage, bundle) -> StorageResult:
-        """Save both MD and JSON files; return result for the primary MD file."""
         storage.save(
             bundle.json_content.encode("utf-8"),
             f"{bundle.filename_base}.json",
